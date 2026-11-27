@@ -2,7 +2,7 @@ from anvil import *
 import anvil.server
 
 from ._anvil_designer import HomeTemplate
-from ... import mg, state
+from ... import lifetime, mg, state
 
 
 class Home(HomeTemplate):
@@ -32,6 +32,8 @@ class Home(HomeTemplate):
         g = mg.store_get("guestPlan") or {}
         if not g.get("profile"):
             return
+        if not lifetime.unlocked() and anvil.server.call("list_plans")["plans"]:
+            return   # one saved playbook is free: the guest plan stays in this browser
         r = state.call("save_plan", g["profile"], None, g.get("progress"))
         if r:
             mg.store_set("guestPlan", None)

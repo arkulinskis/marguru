@@ -1,7 +1,8 @@
 from anvil import *
+import anvil.server
 
 from ._anvil_designer import BuildTemplate
-from ... import mg, router, state
+from ... import lifetime, mg, router, state
 
 # choice groups: profile key -> (mg.DATA list, show the small sub-line)
 GROUPS = {"type": ("TYPES", True), "reach": ("REACH", True), "repeat": ("REPEAT", False), "goal": ("GOALS", False),
@@ -154,6 +155,9 @@ class Build(BuildTemplate):
         if not p.get("type"):
             p["type"] = "other"
         if state.me():
+            if not self.plan_id and not lifetime.unlocked() and anvil.server.call("list_plans")["plans"]:
+                lifetime.gate("More saved playbooks")   # one saved playbook is free
+                return
             r = state.call("save_plan", p, self.plan_id)
             if r:
                 state.toast("Saved." if self.plan_id else "Your playbook is ready.", "ok")

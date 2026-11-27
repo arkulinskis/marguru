@@ -14,6 +14,7 @@ import anvil.tables as tables
 
 from . import common as C
 from . import DemoData
+from . import Lifetime
 
 TYPES = {"food", "retail", "ecom", "trades", "health", "beauty", "fitness", "pro", "realestate", "creative", "software", "other"}
 REACH = {"visit", "goto", "online", "both"}
@@ -27,6 +28,7 @@ TEXT_FIELDS = {"name": 80, "what": 200, "where": 120, "customer": 300, "edge": 3
 VOICE_FIELDS = {"voice_like": 200, "voice_never": 200, "voice_sample": 600}
 HOURS = {"1", "2", "4"}  # Your week: time for marketing each week
 MAX_PLANS = 20
+FREE_PLANS = 1   # saved playbooks without lifetime access (only counts once the lifetime gate is on)
 PROMPT_ID = re.compile(r"^[a-z0-9_-]{1,40}$")
 
 
@@ -123,7 +125,10 @@ def save_plan(profile, plan_id=None, progress=None):
             return C.fail("That plan doesn't exist, or it isn't yours.")
         r.update(profile=prof, name=prof["name"], updated=C.now())
         return C.ok(plan=_plan(r))
-    if len(app_tables.plans.search(owner=me)) >= MAX_PLANS:
+    count = len(app_tables.plans.search(owner=me))
+    if count >= FREE_PLANS and not Lifetime.unlocked(me):   # more saved playbooks = lifetime (free while the gate is off)
+        return C.fail(Lifetime.LOCKED_MESSAGE)
+    if count >= MAX_PLANS:
         return C.fail("You have %d plans already. Delete one you don't use first." % MAX_PLANS)
     if C.rate_limited("save_plan", 30, 3600):
         return C.fail("That's a lot of new plans in one hour. Please try again later.")

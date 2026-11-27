@@ -65,6 +65,16 @@ the FTC's 2024 fake-review rule, the Ahrefs SEO pricing survey, LocaliQ/WordStre
 posts on Medium are listed for tactics only. Reddit couldn't be read by the research tools, so no Reddit stories are quoted. The full list
 with links is in `client_code/guide_data.py` (`SOURCES`).
 
+## Lifetime access ($34)
+
+One $34 payment unlocks the paid extras for good (branch `lifetime-34`, not deployed yet).
+
+- **Free:** Everything stays free: building a playbook, every prompt, one saved playbook in your account, the Field guide, Ad math, Wins and Did it work?.
+- **Paid:** **More saved playbooks** (up to 20, one per business). `server_code/Plans.py` `save_plan` refuses a second new plan without lifetime access (`FREE_PLANS = 1`); `Pages/Build` `_save` shows the offer, and `Pages/Home` leaves a guest plan in the browser instead of importing it. No premium playbooks were added: the playbooks and their sourced facts are all free.
+- **Off until** the App Secret `stripe_secret_key` is set: until then the app looks and behaves exactly as before (no prices, no locks). Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+- Buying: Profile -> "Lifetime access ($34)" (shown only once the gate is on). Admin -> Overview -> "Lifetime sales ($34)" lists purchases (capture, cancel, refund, give free).
+- Code: `server_code/Lifetime.py`, `client_code/lifetime.py`, `Dialogs/LifetimeOffer`, `Dialogs/LifetimeSales` (shared, from APP_MAKER/template-forms: don't edit here), `server_code/lifetime_config.py` (this app's free and paid lists), tables `lifetime_purchases` + `app_settings`.
+
 ## Setting it up in Anvil (once)
 
 1. In the Anvil editor: **Create app → Clone from GitHub**, and paste `https://github.com/arkulinskis/marguru`.
