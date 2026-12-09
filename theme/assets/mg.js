@@ -789,7 +789,7 @@
     var desc = 'Your weekly marketing time for ' + dot(name) + '\n\nOpen your Marguru playbook, switch to "By week" and do this week\'s tasks:\n' + url +
       '\n\nMove this to any time that suits you.';
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Marguru//Your week//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      'UID:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + '@marguru.anvil.app', 'DTSTAMP:' + stamp,
+      'UID:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + '@marguru.yourupskill.com', 'DTSTAMP:' + stamp,
       'DTSTART:' + icsLocal(first), 'DURATION:PT' + MG.hours(profile) + 'H', 'RRULE:FREQ=WEEKLY;COUNT=12',
       'SUMMARY:' + icsEsc('Marketing time: ' + name), 'DESCRIPTION:' + icsEsc(desc), 'URL:' + url,
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('Marketing time: ' + name), 'TRIGGER:-PT15M', 'END:VALARM',

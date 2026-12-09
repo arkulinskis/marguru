@@ -58,7 +58,7 @@ SEO = {
    "No. It gives you the prompts and explains each step; you stay in control of your accounts and budget."
   ]
  ],
- "site": "https://marguru.anvil.app",
+ "site": "https://marguru.yourupskill.com",
  "updated": "2026-11-16",
  "icon": "icon-512.png",
  "colors": {
