@@ -26,7 +26,8 @@ def _table():
         t = app_tables.scores
         t.search()  # raises when the table doesn't exist yet
         return t
-    except Exception:
+    except Exception as e:  # a missing table raises different types on hosted Anvil and the App Server
+        print("scores table unavailable: %r" % (e,))
         return None
 
 
