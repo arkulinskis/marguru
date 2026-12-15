@@ -371,7 +371,7 @@ metadata:
 name: Marguru
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=109d5b86ed"></script>
+    <script src="_/theme/legal-kit.js?v=a2e2d1d596"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/marguru.json and run seo.py, not here) -->
     <link rel="canonical" href="https://marguru.yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
