@@ -409,8 +409,8 @@ native_deps:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=628e68e6da">
-    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=beb14be03e">
+    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=d9910dfea1">
+    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=5153a18e6f">
     <script>
     /* Keep our tab icon: Anvil adds its own <link rel="icon">, so drop any other icon link. */
     (function () {
@@ -428,9 +428,9 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="ftg7ber" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=ac4b0b42ca">
-    <link rel="stylesheet" href="_/theme/app.css?v=438fd9a4e4">
+    <link rel="stylesheet" href="_/theme/app.css?v=27f6345d28">
     <script src="_/theme/app-kit.js?v=c8ec6ffe3c"></script>
-    <script src="_/theme/mg.js?v=616a734087"></script>
+    <script src="_/theme/mg.js?v=0103f2ad74"></script>
 package_name: Marguru
 runtime_options:
   client_version: '3'
