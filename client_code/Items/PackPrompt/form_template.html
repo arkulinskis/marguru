@@ -1,0 +1,16 @@
+<div class="mgp-pp-host"><article class="mgp-pp" anvil:dom-node="card">
+  <header><span class="mgp-n" anvil:dom-node="num"></span><div><h3 anvil:dom-node="title"></h3><p class="mgp-small" anvil:dom-node="meta"></p></div></header>
+  <p anvil:dom-node="why"></p><p class="mgp-how"><b>You get:</b> <span anvil:dom-node="get"></span></p>
+  <div anvil:dom-node="open_box">
+    <details class="mgp-marked"><summary>Read the prompt</summary><pre class="mgp-paste" anvil:dom-node="text"></pre></details>
+    <div class="ui-row">
+      <button type="button" class="ui-btn primary sm" anvil:dom-node="copy" anvil:on-dom:click="self.copy_click"><i class="ic ic-copy"></i>Copy prompt</button>
+      <a class="ui-btn sm" target="_blank" rel="noopener" anvil:dom-node="gpt" anvil:on-dom:click="self.open_click">ChatGPT <i class="ic ic-external"></i></a>
+      <a class="ui-btn sm" target="_blank" rel="noopener" anvil:dom-node="claude" anvil:on-dom:click="self.open_click">Claude <i class="ic ic-external"></i></a>
+      <a class="mgp-link" anvil:dom-node="check">Check the result</a>
+      <label class="mgp-tick"><input type="checkbox" anvil:dom-node="done" anvil:on-dom:change="self.done_change"><span>Done</span></label>
+    </div>
+    <p class="mgp-small"><b>Then:</b> <span anvil:dom-node="next"></span></p>
+  </div>
+  <div anvil:dom-node="lock_box"><button type="button" class="ui-btn sm" anvil:dom-node="lock" anvil:on-dom:click="self.lock_click"><i class="ic ic-lock"></i>Open all of these</button></div>
+</article></div>

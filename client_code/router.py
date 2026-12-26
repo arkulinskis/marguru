@@ -19,6 +19,14 @@ PAGES = {
     "auth": ("guest", "Sign in"),
     "build": (None, "Describe your business"),
     "plan": (None, "Your playbook"),
+    "audit": (None, "Six questions, one honest answer"),
+    "tools": (None, "Toolbox"),
+    "check": (None, "Check a draft"),
+    "shots": (None, "Photo shot list"),
+    "rules": (None, "Rules reminder"),
+    "listing": (None, "Google profile walkthrough"),
+    "neighbours": (None, "Neighbour comparison"),
+    "pack": (None, "Ready playbooks"),
     "numbers": (None, "Did it work? Monthly numbers"),
     "home": ("user", "Your desk"),
     "guide": (None, "What agencies actually do"),
@@ -27,8 +35,10 @@ PAGES = {
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("home", "Desk", "home", "user"), ("guide", "Field guide", "book", None), ("math", "Ad math", "calc", None),
+NAV = [("home", "Desk", "home", "user"), ("tools", "Toolbox", "grid", None), ("guide", "Field guide", "book", None),
        ("wins", "Wins", "trophy", None)]
+# Pages whose first part is a plan (pack: the second). Without one they use the plan you opened last (client_code/book.py).
+TOOL_PAGES = ("tools", "check", "shots", "rules", "listing", "neighbours")
 APP_NAME = "Marguru"
 _r: dict = {"after": "", "listening": False, "page": None}
 
@@ -43,7 +53,7 @@ def tab_links(page):
     """The phone tab bar: visitors get "Try it" (#build, also lit on #plan) before the public pages."""
     links = nav_links(page)
     if not state.me():
-        links = [{"page": "build", "label": "Try it", "icon": "sparkle", "on": page in ("build", "plan", "numbers")}] + links
+        links = [{"page": "build", "label": "Try it", "icon": "sparkle", "on": page in ("audit", "build", "plan", "numbers")}] + links
     return links[:4]
 
 
@@ -64,6 +74,30 @@ def _form(name):
     if name == "numbers":
         from .Pages.Scores import Scores
         return Scores
+    if name == "audit":
+        from .Pages.Audit import Audit
+        return Audit
+    if name == "tools":
+        from .Pages.Tools import Tools
+        return Tools
+    if name == "check":
+        from .Pages.Check import Check
+        return Check
+    if name == "shots":
+        from .Pages.Shots import Shots
+        return Shots
+    if name == "rules":
+        from .Pages.Rules import Rules
+        return Rules
+    if name == "listing":
+        from .Pages.Listing import Listing
+        return Listing
+    if name == "neighbours":
+        from .Pages.Neighbours import Neighbours
+        return Neighbours
+    if name == "pack":
+        from .Pages.Pack import Pack
+        return Pack
     if name == "home":
         from .Pages.Home import Home
         return Home
@@ -112,6 +146,10 @@ def show():
             name, args = "build", []  # no plan in this browser yet: describe the business first
         elif arg not in ("local", "example") and not state.me():
             who = "user"  # a saved plan (and its numbers) needs its owner signed in
+    elif name in TOOL_PAGES or name == "pack":
+        i = 1 if name == "pack" else 0
+        if len(args) > i and args[i] not in ("local", "example") and not state.me():
+            who = "user"
     if who == "guest" and state.me():
         name, args = "home", []
     elif who in ("user", "admin") and not state.me():

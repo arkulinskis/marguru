@@ -80,7 +80,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "no typed name: empty, never made from the email"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -248,9 +248,52 @@ if "legal_server" in M:
     ok(call("legal_accept", st["version"], "signup"))
     assert ana["legal_source"] == "signup" and call("legal_state")["accepted_version"] == st["version"]
 
+# ---------------------------------------------------------------------------------- worksheets, French pairs, ready playbooks
+as_user(ana)
+wp = ok(call("save_plan", {"name": "Test Bistro", "what": "soup and bread", "type": "food", "place": "qc", "lang": "pair", "rev": 2}))["plan"]
+assert (wp["profile"]["place"], wp["profile"]["lang"], wp["profile"]["rev"]) == ("qc", "pair", 2)
+assert "place" not in ok(call("save_plan", {"name": "Old one", "what": "soup and bread", "place": "mars", "rev": 9}))["plan"]["profile"]
+assert "lang" not in ok(call("set_lang", wp["id"], "en"))["plan"]["profile"]
+assert ok(call("list_sheets", wp["id"]))["sheets"] == {}
+ok(call("save_sheet", wp["id"], "week", {"first": "gbp", "skip": {"reviews": "2026-12-21", "bad id!": "x"}, "evil": 1}))
+ok(call("save_sheet", wp["id"], "week", {"first": "gbp", "skip": {"reviews": "2026-12-21", "plan90": "soon"}}))
+assert ok(call("list_sheets", wp["id"]))["sheets"]["week"] == {"first": "gbp", "skip": {"reviews": "2026-12-21"}}
+nb = ok(call("save_sheet", wp["id"], "neighbours", {"names": ["A" * 99], "us": {"price": "y", "x": "y"}, "them": [{"price": "n", "promise": "Best soup"}, "junk"]}))["data"]
+assert len(nb["names"][0]) == 60 and nb["us"] == {"price": "y"} and nb["them"][0] == {"price": "n", "promise": "Best soup"} and nb["them"][1] == {}
+assert ok(call("save_sheet", wp["id"], "money", {"margin": "60", "times": 9999}))["data"] == {"margin": 60.0}
+bad(call("save_sheet", wp["id"], "nonsense", {}))
+assert "worksheets" not in dir() and [p for p in call("get_desk")["plans"] if p["id"] == wp["id"]][0]["sheets"]["week"]["first"] == "gbp"
+ok(call("save_score", wp["id"], "2026-11", {"gads_spend": 120, "gads_leads": 0}))
+as_user(bob)
+bad(call("list_sheets", wp["id"]))
+bad(call("save_sheet", wp["id"], "week", {}))
+bad(call("set_lang", wp["id"], "pair"))
+as_user(None)
+assert denied("save_sheet", wp["id"], "week", {})
+packs = call("list_packs")["packs"]
+assert [p["count"] for p in packs] == [12, 6, 6]
+assert all(not x["locked"] and x["text"] for x in ok(call("get_pack", "restaurant"))["pack"]["prompts"]), "no Stripe key: everything is open"
+bad(call("get_pack", "nope"))
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"
+rest = ok(call("get_pack", "restaurant"))
+assert rest["open"] is False and all(("text" in x) == x["free"] == (not x["locked"]) for x in rest["pack"]["prompts"]), "locked prompts are sent without their text"
+as_user(ana)
+assert ok(call("get_pack", "trades"))["open"] is False
+as_user(admin)
+assert ok(call("get_pack", "trades"))["open"] is True
+del anvil.secrets.SECRETS["stripe_secret_key"]
+as_user(ana)
+ok(call("delete_plan", wp["id"]))
+assert not [r for r in T.worksheets.search() if r["kind"] == "week"], "worksheets go with the plan"
+seen = set()
+for pk in M["Packs"].PACKS:
+    for x in pk["prompts"]:
+        assert x["id"] not in seen and "\u2014" not in str(x) and "\u2013" not in str(x) and x["fr"] and "{brief}" in x["text"] and "{ask}" in x["text"], x["id"]
+        seen.add(x["id"])
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "list_wins", "track_copy", "legal_state", "legal_accept"}
+PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "list_wins", "track_copy", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "list_packs", "get_pack"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

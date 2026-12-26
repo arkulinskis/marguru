@@ -25,6 +25,7 @@ HAS = ("site", "gbp", "social", "email", "reviews", "photos")
 TEXT_FIELDS = {"name": 80, "what": 200, "where": 120, "customer": 300, "edge": 300, "competitors": 200, "tried": 400, "site_url": 200}
 # Sound like you (2026-11-20): optional voice notes, added to the brief only when filled
 VOICE_FIELDS = {"voice_like": 200, "voice_never": 200, "voice_sample": 600}
+PLACES = {"qc", "ca", "us", "other"}  # which rules apply (2026-12-26); left out until the owner says so
 HOURS = {"1", "2", "4"}  # Your week: time for marketing each week
 MAX_PLANS = 20
 PROMPT_ID = re.compile(r"^[a-z0-9_-]{1,40}$")
@@ -54,6 +55,12 @@ def clean_profile(p):
     out["repeat"] = pick("repeat", REPEAT, "sometimes")
     out["voice"] = pick("voice", VOICES, "warm")
     out["hours"] = pick("hours", HOURS, "2")
+    if p.get("place") in PLACES:
+        out["place"] = p["place"]
+    if p.get("lang") == "pair":  # French and English pairs
+        out["lang"] = "pair"
+    if p.get("rev") == 2:  # which wording of the prompts (mg.js); plans from before keep theirs word for word
+        out["rev"] = 2
     try:
         price = float(p.get("price") or 0)
     except (TypeError, ValueError):
@@ -133,12 +140,28 @@ def save_plan(profile, plan_id=None, progress=None):
 
 
 @anvil.server.callable(require_user=True)
+def set_lang(plan_id, lang):
+    """French and English pairs on or off, without touching the rest of the profile."""
+    _, r = _own(plan_id)
+    if r is None:
+        return C.fail("That plan doesn't exist, or it isn't yours.")
+    prof = dict(r["profile"] or {})
+    if lang == "pair":
+        prof["lang"] = "pair"
+    else:
+        prof.pop("lang", None)
+    r.update(profile=prof, updated=C.now())
+    return C.ok(plan=_plan(r))
+
+
+@anvil.server.callable(require_user=True)
 def delete_plan(plan_id):
     _, r = _own(plan_id)
     if r is None:
         return C.fail("That plan doesn't exist, or it isn't yours.")
-    from . import Scores
+    from . import Scores, Worksheets
     Scores.delete_for_plan(r)
+    Worksheets.delete_for_plan(r)
     r.delete()
     return C.ok()
 
@@ -176,7 +199,8 @@ def get_desk():
     """The signed-in home page: your plans and the latest wins, in one call."""
     me = C.require_user()
     DemoData.ensure_loaded()
-    from . import Wins
+    from . import Wins, Worksheets
+    sheets = Worksheets.for_owner(me)
     rows = app_tables.plans.search(tables.order_by("updated", ascending=False), owner=me)
     wins = [w for w in app_tables.wins.search(tables.order_by("created", ascending=False)) if not w["hidden"]][:3]
-    return {"plans": [_plan(r) for r in rows], "wins": [Wins.win_dict(w, me) for w in wins]}
+    return {"plans": [dict(_plan(r), sheets=sheets.get(r.get_id(), {})) for r in rows], "wins": [Wins.win_dict(w, me) for w in wins]}

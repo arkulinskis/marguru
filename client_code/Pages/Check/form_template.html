@@ -1,0 +1,45 @@
+<anvil-form layout="Marguru.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap mgp-page">
+      <div anvil:name="missing" class="ui-empty pl-missing">
+        <i class="ic ic-note"></i>
+        <h2>We couldn't open that plan</h2>
+        <p>It may have been deleted, or it belongs to another account.</p>
+        <a class="ui-btn primary" href="#home">Go to your desk</a>
+      </div>
+      <div anvil:name="main_part">
+        <header class="mgp-head">
+          <div><h1>Check a draft</h1><p class="mgp-lead">Paste what the AI wrote. This page looks for patterns: empty claims, missing prices, your never-words, broken rules. It can't tell whether something is true. Only you can.</p></div>
+          <div class="mgp-for"><a class="mgp-back" href="#tools" anvil:name="back_link"><i class="ic ic-back"></i><span anvil:dom-node="back_t">Toolbox</span></a><anvil-component type="Label" name="plan_label" prop:role='["mgp-plan"]'></anvil-component></div>
+        </header>
+        <p class="mgp-note" anvil:name="example_note">You can try everything here. It's an example, so nothing you change is saved. <a href="#build">Build your own playbook</a></p>
+        <p class="mgp-note" anvil:name="local_note">What you fill in stays in this browser. <a href="#auth/signup">Create a free account</a> to keep it.</p>
+        <div class="mgp-check">
+          <div>
+            <label class="ui-field"><span>What is it?</span><anvil-component type="DropDown" name="kind_dd"></anvil-component></label>
+            <label class="ui-field mgp-gap"><span>The text</span><anvil-component type="TextArea" name="text_box" prop:placeholder="Paste the AI's answer here"></anvil-component></label>
+            <div class="ui-row mgp-gap">
+              <anvil-component type="Button" name="sample_button" prop:text="Try it with a bad example" prop:role='["btn", "btn-sm", "ic-sparkle"]'></anvil-component>
+              <anvil-component type="Button" name="clear_button" prop:text="Clear" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+              <anvil-component type="Label" name="count_label" prop:role='["fine-print"]'></anvil-component>
+            </div>
+            <p class="mgp-small">The text stays on this device. It's only stored if you press Keep.</p>
+          </div>
+          <div aria-live="polite">
+            <p class="mgp-wait" anvil:name="wait_part">The result shows up here while you type or paste.</p>
+            <div anvil:name="result_part">
+              <h2 anvil:dom-node="verdict"></h2>
+              <div class="ui-row mgp-gap">
+                <anvil-component type="Button" name="fix_button" prop:text="Copy a request to fix this" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component>
+                <anvil-component type="Button" name="keep_button" prop:text="Keep this version" prop:role='["btn", "ic-note"]'></anvil-component>
+              </div>
+              <anvil-component type="RepeatingPanel" name="find_panel" prop:item_template="Marguru.Items.Finding" prop:role='["mgp-finds"]'></anvil-component>
+              <ul class="mgp-ok" anvil:dom-node="ok_list"></ul>
+              <details class="mgp-marked"><summary>Show where in the text</summary><div class="mgp-paint" anvil:dom-node="paint"></div></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

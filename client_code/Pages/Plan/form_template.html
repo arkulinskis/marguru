@@ -23,6 +23,7 @@
           <div class="pl-actions">
             <a class="ui-btn primary" href="#build" anvil:name="mine_link"><i class="ic ic-plus"></i>Build mine</a>
             <a class="ui-btn" href="#build" anvil:name="edit_link"><i class="ic ic-edit"></i>Edit details</a>
+            <a class="ui-btn" href="#tools" anvil:name="tools_link"><i class="ic ic-grid"></i>Toolbox</a>
             <a class="ui-btn" href="#numbers" anvil:name="numbers_link"><i class="ic ic-chart"></i>Numbers</a>
             <anvil-component type="Button" name="download_button" prop:text="Download" prop:role='["btn", "ic-download"]'></anvil-component>
             <anvil-component type="Button" name="delete_button" prop:text="Delete this plan" prop:role='["btn", "btn-ghost", "btn-icon", "ic-trash"]'></anvil-component>
@@ -42,6 +43,8 @@
           <a class="ui-btn sm" href="#build">Build your own</a>
         </div>
 
+        <div anvil:name="one_part"><anvil-component type="Marguru.Components.OneThing" name="one_thing"></anvil-component></div>
+
         <section class="pl-setup" anvil:name="setup_part" aria-labelledby="pl-setup-h">
           <div class="pl-setup-text">
             <h2 id="pl-setup-h">Set up your AI <em>once</em></h2>
@@ -55,10 +58,6 @@
           <pre class="pl-setup-pre" anvil:dom-node="setup_pre"></pre>
         </section>
 
-        <section class="pl-next" anvil:name="next_part">
-          <h2>Start here</h2>
-          <anvil-component type="RepeatingPanel" name="next_panel" prop:item_template="Marguru.Items.NextItem" prop:role='["pl-next-list"]'></anvil-component>
-        </section>
         <section class="pl-next" anvil:name="all_done">
           <div class="ui-card pl-all-done">
             <h2>Every prompt done. <em>Agency-level work.</em></h2>
@@ -68,6 +67,13 @@
         </section>
 
         <div class="pl-view">
+          <div class="mgp-lang">
+            <div class="ui-seg" role="group" aria-label="Language of the prompts">
+              <button type="button" anvil:dom-node="lang_en" anvil:on-dom:click="self.lang_en_click">English</button>
+              <button type="button" anvil:dom-node="lang_pair" anvil:on-dom:click="self.lang_pair_click">French and English</button>
+            </div>
+            <span class="mgp-small" anvil:dom-node="lang_note"></span>
+          </div>
           <div class="ui-seg" role="group" aria-label="Show the playbook">
             <button type="button" anvil:dom-node="by_stage" anvil:on-dom:click="self.by_stage_click"><i class="ic ic-grid"></i>By stage</button>
             <button type="button" anvil:dom-node="by_week" anvil:on-dom:click="self.by_week_click"><i class="ic ic-calendar"></i>By week</button>

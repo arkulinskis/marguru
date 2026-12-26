@@ -10,65 +10,22 @@
 .ui .lpc-root h1, .ui .lpc-root h2 { font-family: "Archivo Black", "Arial Black", Arial, sans-serif; font-weight: 400; color: var(--c-ink); letter-spacing: -.02em; }
 .ui .lpc-root h3 { font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--c-ink); letter-spacing: -.01em; }
 .ui .lpc-root h1 em, .ui .lpc-root h2 em { font-style: normal; }
-.lpc-root .lpc-tag { display: inline-block; font: 700 .74rem/1 "Space Grotesk", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; background: var(--c-ink); color: var(--c-bg); padding: 7px 10px; border-radius: 6px; margin-bottom: 14px; }
 .lpc-root .lp-section { padding: 64px 0; background: none; }
 .lpc-root .lp-head { text-align: left; max-width: none; margin: 0 0 30px; }
 .ui .lpc-root .lp-head h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; margin: 0 0 12px; max-width: 18ch; }
 .ui .lpc-root .lp-head h2 em { color: var(--c-brand); }
 .lpc-root .lp-head p { color: var(--c-muted); font-size: 1.08rem; max-width: 56ch; margin: 0; }
 
-/* hero: copy left, a stack of prompt cards right */
+/* hero: the promise, then the audit with the 3D workbench (mg-plus.css) */
 .lpc-root .lp-hero { padding: 48px 0 40px; background: none; }
 .lpc-root .lp-hero::before, .lpc-root .lp-hero::after { display: none; }
-.lpc-root .lpc-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: 48px; align-items: center; }
-.lpc-root .lp-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin: 0; }
-/* design-ok: kicker-eyebrow (the approved design: a row of three boxed fact stickers, not a label) */
-.lpc-root .lpc-eyebrow { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.lpc-root .lpc-eyebrow span { font: 700 .78rem/1 "Space Grotesk", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; border: var(--bw) solid var(--c-rule); border-radius: 8px; padding: 7px 10px; background: var(--c-surface); } /* design-ok: kicker-eyebrow */
-.lpc-root .lpc-eyebrow span:first-child { background: #C7FF4A; color: #111; border-color: #111; } /* design-ok: kicker-eyebrow */
 .ui .lpc-root .lp-hero h1 { font-size: clamp(2.5rem, 4.9vw, 4rem); line-height: 1.2; margin: 0; }
 .ui .lpc-root .lp-hero h1 em { color: #111; background: #C7FF4A; border: var(--bw) solid var(--c-rule); border-radius: 8px; padding: 0 .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lpc-root .lp-lead { color: var(--c-muted); font-size: 1.08rem; line-height: 1.6; max-width: 34em; margin: 0 0 22px; }
 .lpc-root .lp-cta { gap: 14px; }
-.lpc-root .lp-proof { margin-top: 22px; gap: 10px; color: var(--c-ink); font-size: .9rem; font-weight: 600; }
-.lpc-root .lp-proof span { border: var(--bw-sm) solid var(--c-rule); border-radius: 8px; background: var(--c-surface); padding: 6px 10px; gap: 6px; }
-.lpc-root .lp-proof .ic { color: var(--c-brand); }
-
-.lpc-root .lpc-demo-wrap { position: relative; padding: 14px 6px 6px 0; }
-.lpc-root .lp-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "p1 p2" "p3 p3"; gap: 20px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-.lpc-root .lp-join { display: none; }
-.lpc-root .lp-pane { background: var(--c-surface); border: var(--bw) solid var(--c-rule); border-radius: 10px; box-shadow: 6px 6px 0 var(--c-shade); padding: 0 16px 16px; overflow: hidden; }
-.lpc-root .lp-pane:nth-child(1) { grid-area: p1; transform: rotate(-1.5deg); }
-.lpc-root .lp-pane:nth-child(3) { grid-area: p2; transform: rotate(1.2deg); }
-.lpc-root .lp-pane:nth-child(5) { grid-area: p3; }
-.lpc-root .lp-pane-h { margin: 0 -16px 14px; padding: 10px 16px; border-bottom: var(--bw) solid var(--c-rule); font: 700 .8rem/1.2 "Space Grotesk", Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #111; background: #C7FF4A; }
-.lpc-root .lp-pane:nth-child(3) .lp-pane-h { background: var(--c-surface); color: var(--c-ink); }
-.lpc-root .lp-pane:nth-child(5) .lp-pane-h { background: #0057FF; color: #fff; }
-.lpc-root .lp-pane-h b { color: inherit; }
-.lpc-root .lp-f label { color: var(--c-muted); font-family: "Space Grotesk", Arial, sans-serif; }
-.lpc-root .lp-f span { border: var(--bw-sm) solid var(--c-rule); border-radius: 6px; background: var(--c-surface-2); color: var(--c-ink); font-family: "Space Grotesk", Arial, sans-serif; }
-.lpc-root .lp-f span i { animation: none; width: var(--w); }
-.lpc-root .lp-f .go { animation: none; background: #0057FF; color: #fff; border: var(--bw-sm) solid var(--c-rule); border-radius: 6px; box-shadow: 3px 3px 0 var(--c-shade); }
-.lpc-root .lp-stages li { opacity: 1; animation: none; border: var(--bw-sm) solid var(--c-rule); border-radius: 6px; background: var(--c-surface); font-family: "Space Grotesk", Arial, sans-serif; padding: 6px 8px; }
-.lpc-root .lp-stages li i { background: var(--c-surface-2); color: var(--c-ink); border: var(--bw-sm) solid var(--c-rule); border-radius: 5px; }
-.lpc-root .lp-stages li small { color: var(--c-muted); }
-.lpc-root .lp-stages li.on { background: #C7FF4A; border-color: #111; color: #111; }
-.lpc-root .lp-stages li.on small { color: #33363d; }
-.lpc-root .lp-stages li.on i { background: #111; color: #fff; }
-.lpc-root .lp-pre { opacity: 1; animation: none; white-space: normal; overflow-wrap: anywhere; border: var(--bw-sm) dashed var(--c-rule); border-radius: 6px; background: var(--c-surface-2); color: var(--c-ink); }
-.lpc-root .lp-pre mark { background: #C7FF4A; color: #111; }
-.lpc-root .lp-btns span { border: var(--bw-sm) solid var(--c-rule); border-radius: 6px; box-shadow: 3px 3px 0 var(--c-shade); background: var(--c-surface); font-family: "Space Grotesk", Arial, sans-serif; }
-.lpc-root .lp-btns span.p { animation: none; background: #0057FF; color: #fff; }
-.lpc-root .lp-btns b { opacity: 1; animation: none; color: #111; background: #C7FF4A; border: var(--bw-sm) solid var(--c-rule); border-radius: 6px; padding: 6px 8px; }
-.lpc-root .lp-stamp { opacity: 1; animation: none; top: 52px; right: 16px; transform: rotate(-9deg); color: #111; background: #C7FF4A; border: var(--bw) solid var(--c-rule); border-radius: 8px; padding: 6px 9px; font: 400 .9rem/1 "Archivo Black", Arial, sans-serif; letter-spacing: .08em; box-shadow: 3px 3px 0 var(--c-shade); }
-.lpc-root .lpc-sticker { position: relative; z-index: 2; margin: 22px 8px 0 auto; transform: rotate(2.5deg); background: #0057FF; color: #fff; border: var(--bw) solid var(--c-rule); border-radius: 12px; box-shadow: 5px 5px 0 var(--c-shade); padding: 12px 14px; max-width: 260px; width: fit-content; }
-.lpc-root .lpc-sticker b { display: block; font: 400 1.5rem/1 "Archivo Black", Arial, sans-serif; letter-spacing: -.01em; }
-.lpc-root .lpc-sticker span { display: block; font: 600 .78rem/1.3 "Space Grotesk", Arial, sans-serif; margin-top: 4px; }
-
 /* video: a cobalt slab */
 .lpc-root .ytf .ytf-in { max-width: none; background: #0057FF; color: #fff; border: var(--bw) solid var(--c-rule); border-radius: 14px; box-shadow: 8px 8px 0 var(--c-shade); padding: 36px; gap: 36px; }
 .ui .lpc-root .ytf .ytf-copy h2 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; }
-.lpc-root .ytf .lpc-tag { background: #C7FF4A; color: #111; }
 .lpc-root .ytf .ytf-copy p { color: #fff; }
 .ui .lpc-root .ytf .ytf-link { background: #fff; color: #111; border: var(--bw) solid var(--c-rule); border-radius: 10px; box-shadow: 4px 4px 0 #111; padding: 10px 14px; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .ui .lpc-root .ytf .ytf-link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; } }
@@ -108,7 +65,6 @@
 .ui .lpc-root .lpc-rules-box .lp-head h2 { color: #fff; }
 .ui .lpc-root .lpc-rules-box .lp-head h2 em { color: #111; background: #C7FF4A; padding: 0 .12em; border-radius: 6px; }
 .lpc-root .lpc-rules-box .lp-head p { color: #e4e6eb; }
-.lpc-root .lpc-rules-box .lpc-tag { background: #C7FF4A; color: #111; }
 .lpc-root .lp-rules { gap: 16px; }
 .lpc-root .lp-rule { background: #111; border: 2px solid #fff; border-radius: 10px; padding: 16px 18px; }
 .lpc-root .lp-rule b { color: #fff; font-size: 1.02rem; gap: 10px; }
@@ -132,15 +88,11 @@
 .lpc-root .lp-band .ui-btn { box-shadow: 4px 4px 0 #111; border-color: #111; }
 
 @media (max-width: 960px) {
-  .lpc-root .lpc-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .lpc-root .anvil-role-lp-jobs > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .lpc-root .lp-hero { padding-top: 28px; }
   .lpc-root .lp-section { padding: 44px 0; }
-  .lpc-root .lp-demo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "p1" "p2" "p3"; }
-  .lpc-root .lp-pane:nth-child(1), .lpc-root .lp-pane:nth-child(3) { transform: none; }
-  .lpc-root .lpc-sticker { position: relative; right: auto; bottom: auto; margin: 22px 0 0 auto; transform: rotate(2deg); }
   .lpc-root .ytf .ytf-in { padding: 22px; box-shadow: 6px 6px 0 var(--c-shade); }
   .lpc-root .lp-steps { grid-template-columns: minmax(0, 1fr); }
   .lpc-root .lp-step { border-right: 0; border-bottom: var(--bw) solid var(--c-rule); }
@@ -158,72 +110,30 @@
 }
       
       </style>
-      <section class="lp-hero">
+      <section class="lp-hero mgp-hero">
         <div class="ui-wrap">
-          <div class="lpc-hero-grid">
-            <div class="lp-top">
-              <div>
-                <p class="lpc-eyebrow"><!-- design-ok: kicker-eyebrow --><span>Free</span><span>8 stages</span><span>25 to 35 prompts</span></p>
-                <h1>Market your business <em>like an agency would</em></h1>
+          <div class="mgp-hero-top">
+            <h1>Market your business <em>like an agency would</em></h1>
+            <div>
+              <p class="lp-lead">One 30-minute job a week, with the prompt already written for your business. Answer six questions and see what your first one would be.</p>
+              <div class="lp-cta" anvil:name="guest_cta">
+                <a class="ui-btn primary" href="#build">Build my free playbook <i class="ic ic-arrow"></i></a>
+                <a class="ui-btn" href="#plan/example">See an example</a>
               </div>
-              <div>
-                <p class="lp-lead">Your pocket marketing agency. Tell Marguru about your business. Get a step-by-step playbook of copy-ready AI prompts for the work agencies charge for: Google Maps, reviews, ads, SEO, content and reports. (An SEO agency averages $3,209 a month, in a survey of 439 providers by Ahrefs.)</p>
-                <div class="lp-cta" anvil:name="guest_cta">
-                  <a class="ui-btn primary lg" href="#build">Build my free playbook <i class="ic ic-arrow"></i></a>
-                  <a class="ui-btn lg" href="#plan/example">See an example</a>
-                </div>
-                <div class="lp-cta" anvil:name="member_cta">
-                  <a class="ui-btn primary lg" href="#home">Open your desk <i class="ic ic-arrow"></i></a>
-                  <a class="ui-btn lg" href="#build">New plan</a>
-                </div>
-                <div class="lp-proof">
-                  <span><i class="ic ic-check"></i>Free, no card</span>
-                  <span><i class="ic ic-check"></i>Works with ChatGPT, Claude or any AI chat</span>
-                  <span><i class="ic ic-check"></i>Checked against Google's own rules</span>
-                </div>
+              <div class="lp-cta" anvil:name="member_cta">
+                <a class="ui-btn primary" href="#home">Open your desk <i class="ic ic-arrow"></i></a>
+                <a class="ui-btn" href="#build">New plan</a>
               </div>
-            </div>
-            <div class="lpc-demo-wrap">
-              <!-- The product as three prompt cards: describe the business, the playbook, a prompt with your details filled in -->
-              <div class="lp-demo" aria-hidden="true">
-                <div class="lp-pane">
-                  <div class="lp-pane-h"><span>1 · Tell us</span><b>2 minutes</b></div>
-                  <div class="lp-f">
-                    <label>Business<span><i style="--w:3.78em">Bakery</i></span></label>
-                    <label>Where<span><i style="--w:3.78em">Verdun</i></span></label>
-                    <label>Best customers<span><i style="--w:8.42em">Young families</i></span></label>
-                    <span class="go">Build my playbook</span>
-                  </div>
-                </div>
-                <div class="lp-join"><i class="ic ic-arrow"></i></div>
-                <div class="lp-pane">
-                  <div class="lp-pane-h"><span>2 · Your playbook</span><b>31 steps</b></div>
-                  <ul class="lp-stages">
-                    <li><i>1</i>Your foundations<small>brand + offer</small></li>
-                    <li class="on"><i>2</i>Google Maps<small>6 prompts</small></li>
-                    <li><i>3</i>Reviews<small>4 prompts</small></li>
-                    <li><i>4</i>Search ads<small>5 prompts</small></li>
-                    <li><i>5</i>Monthly report<small>3 prompts</small></li>
-                  </ul>
-                </div>
-                <div class="lp-join"><i class="ic ic-arrow"></i></div>
-                <div class="lp-pane">
-                  <div class="lp-pane-h"><span>3 · Copy, paste, done</span><b>any AI chat</b></div>
-                  <span class="lp-stamp">DONE</span>
-                  <div class="lp-pre">Act as a local-search consultant for a <mark>bakery in Verdun</mark>.<br>MY BUSINESS<br>- Best customers: <mark>young families</mark><br>TASK: write my Google Business Profile description, 750 characters, following Google's rules…</div>
-                  <div class="lp-btns"><span class="p">Copy prompt</span><span>ChatGPT ↗</span><span>Claude ↗</span><b>✓ Copied</b></div>
-                </div>
-              </div>
-              <p class="lpc-sticker"><b>$3,209 / month</b><span>what an SEO agency averages (Ahrefs, 439 providers). Marguru is free.</span></p>
             </div>
           </div>
+          <anvil-component type="Marguru.Components.AuditBox" name="audit_box"></anvil-component>
+          <p class="mgp-small mgp-hero-foot">Works with ChatGPT, Claude or any AI chat, free versions included. For comparison: an SEO agency averages $3,209 a month in a survey of 439 providers (<a href="https://ahrefs.com/blog/seo-pricing/" target="_blank" rel="noopener">Ahrefs</a>).</p>
         </div>
       </section>
 
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head">
-            <span class="lpc-tag">The 8 jobs</span>
             <h2>Everyone's opening an agency. <em>Here's what they do.</em></h2>
             <p>Strip away the jargon and an agency does eight jobs. Your playbook walks through the same eight, in the same order.</p>
           </div>
@@ -234,7 +144,7 @@
 
       <section class="lp-section" id="how">
         <div class="ui-wrap">
-          <div class="lp-head"><span class="lpc-tag">3 steps</span><h2>From a blank page to your playbook</h2><p>From "I should really do some marketing" to a plan you can actually follow.</p></div>
+          <div class="lp-head"><h2>From a blank page to your playbook</h2><p>From "I should really do some marketing" to a plan you can actually follow.</p></div>
           <div class="lp-steps">
             <div class="ui-card lp-step"><h3>Describe your business</h3><p class="muted">Three minutes: what you sell, who buys, where, your goal and your budget (even $0).</p></div>
             <div class="ui-card lp-step"><h3>Get your playbook</h3><p class="muted">Around 25 to 35 prompts in 8 stages, filled in with your details and ordered like an agency would do them.</p></div>
@@ -245,14 +155,16 @@
 
       <section class="lp-section">
         <div class="ui-wrap">
-          <div class="lp-head"><span class="lpc-tag">6 tools</span><h2>More than a list of prompts</h2></div>
+          <div class="lp-head"><h2>More than a list of prompts</h2><p>Open any of them now. They're filled in with a made-up bakery.</p></div>
           <div class="lp-feats">
-            <div class="lp-feature"><i class="ic ic-book"></i><h3>The field guide</h3><p>What agencies actually do, what they charge, and the red flags, in plain words with every source.</p></div>
-            <div class="lp-feature"><i class="ic ic-calc"></i><h3>Ad math</h3><p>Before you spend: what a budget buys, what a customer is worth, and the most you can pay per click.</p></div>
-            <div class="lp-feature"><i class="ic ic-trophy"></i><h3>Wins board</h3><p>Small owners sharing one marketing move that worked. Steal freely, clap for what helped.</p></div>
-            <div class="lp-feature"><i class="ic ic-check"></i><h3>Progress you can see</h3><p>Tick prompts off, star favourites, keep notes on what the AI gave you. Stages stamp themselves done.</p></div>
-            <div class="lp-feature"><i class="ic ic-download"></i><h3>Take it with you</h3><p>Download your whole playbook as one file, or open any prompt straight in ChatGPT or Claude.</p></div>
-            <div class="lp-feature"><i class="ic ic-shield"></i><h3>Honest by design</h3><p>Every prompt follows Google's, Meta's and the FTC's rules, so you never get advice that gets you suspended.</p></div>
+            <a class="lp-feature mgp-feat" href="#audit"><i class="ic ic-target"></i><h3>This week's one thing</h3><p>One job from your plan with three steps and a stopping point. Set it aside if the week is full.</p></a>
+            <a class="lp-feature mgp-feat" href="#check/example"><i class="ic ic-check"></i><h3>Check a draft</h3><p>Paste what the AI wrote. It marks empty claims, a missing price and words you never use. It finds patterns, not lies.</p></a>
+            <a class="lp-feature mgp-feat" href="#listing/example"><i class="ic ic-pin"></i><h3>Google profile walkthrough</h3><p>Every field with its limit, and text to paste that is already about you.</p></a>
+            <a class="lp-feature mgp-feat" href="#shots/example"><i class="ic ic-camera"></i><h3>Photo shot list</h3><p>Ten phone photos for your kind of business, with how to hold the phone.</p></a>
+            <a class="lp-feature mgp-feat" href="#rules/example"><i class="ic ic-shield"></i><h3>Rules reminder</h3><p>Reviews, contests, emails and French in Québec. Only the rules that apply to you, each with its official source.</p></a>
+            <a class="lp-feature mgp-feat" href="#numbers/example"><i class="ic ic-chart"></i><h3>Did it work?</h3><p>A few numbers a month, and which paid channel to stop.</p></a>
+            <a class="lp-feature mgp-feat" href="#neighbours/example"><i class="ic ic-users"></i><h3>Neighbour comparison</h3><p>You and three neighbours side by side. One gap to use.</p></a>
+            <a class="lp-feature mgp-feat" href="#pack/restaurant/example"><i class="ic ic-bell"></i><h3>Restaurant playbook</h3><p>Food photos, menu posts, reviews and quiet nights. Salons and trades have one too.</p></a>
           </div>
         </div>
       </section>
@@ -260,7 +172,7 @@
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lpc-rules-box">
-            <div class="lp-head"><span class="lpc-tag">6 hard rules</span><h2>What Marguru <em>won't</em> help you do</h2><p>Some agencies still sell these. They can get your listing suspended, your ads rejected, or worse.</p></div>
+            <div class="lp-head"><h2>What Marguru <em>won't</em> help you do</h2><p>Some agencies still sell these. They can get your listing suspended, your ads rejected, or worse.</p></div>
             <div class="lp-rules">
               <div class="lp-rule"><b><i class="ic ic-x"></i>Fake or bought reviews</b><p>Google bans them, and the US FTC made them illegal in 2024.</p></div>
               <div class="lp-rule"><b><i class="ic ic-x"></i>Asking only happy customers</b><p>"Review gating" breaks Google's policy. Marguru asks everyone.</p></div>
@@ -275,12 +187,13 @@
 
       <section class="lp-section">
         <div class="ui-wrap">
-          <div class="lp-head"><span class="lpc-tag">6 answers</span><h2>Straight answers about Marguru</h2></div>
+          <div class="lp-head"><h2>Straight answers about Marguru</h2></div>
           <div class="lp-faq">
-            <details><summary>Is it free?</summary><p>Yes. Building a playbook, the field guide, Ad math and the Wins board are free. You can even try it without an account; sign up to save your plans.</p></details>
+            <details><summary>Is it free?</summary><p>Yes: your playbook with all 8 stages, every tool, the field guide and the Wins board. You can start without an account. The ready playbooks for restaurants, salons and trades always include free prompts; if the rest has a price, you see it before anything else and pay once.</p></details>
             <details><summary>Do I need ChatGPT?</summary><p>You need any AI chat: ChatGPT, Claude, Gemini or Copilot all work, and their free versions are fine. Marguru writes the prompts; you paste them in.</p></details>
             <details><summary>Can it replace an agency?</summary><p>For many small businesses, much of the monthly work, yes: it's the same jobs, and you know your business best. The field guide explains when hiring still makes sense.</p></details>
-            <details><summary>Where do the facts come from?</summary><p>Google's and Meta's help pages, the FTC, the Ahrefs pricing survey and practitioners' write-ups. Every source is listed in the field guide, with how much to trust it.</p></details>
+            <details><summary>Where do the facts come from?</summary><p>Google's and Meta's help pages, the FTC, Canada's Competition Bureau, Québec's language office, the Ahrefs pricing survey and practitioners' write-ups. Every source is listed in the field guide, with how much to trust it.</p></details>
+            <details><summary>Is Marguru available in French?</summary><p>The site is in English only. The prompts can ask for French and English pairs: what your customers read comes in French first, written for Québec, then in English. The Google profile walkthrough shows the French field names too.</p></details>
             <details><summary>Who sees my business details?</summary><p>Only you. Saved plans live in your account; a plan made before signing up stays in your browser. Wins you post are public, under your display name only.</p></details>
             <details><summary>Will it get me results?</summary><p>Nobody can promise that, and Marguru won't. It gives you the same steps a good agency follows; results depend on your business, your market and doing the work.</p></details>
           </div>

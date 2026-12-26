@@ -1,0 +1,25 @@
+<anvil-form layout="Marguru.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap mgp-page">
+      <div anvil:name="missing" class="ui-empty pl-missing">
+        <i class="ic ic-note"></i>
+        <h2>We couldn't open that plan</h2>
+        <p>It may have been deleted, or it belongs to another account.</p>
+        <a class="ui-btn primary" href="#home">Go to your desk</a>
+      </div>
+      <div anvil:name="main_part">
+        <header class="mgp-head">
+          <div><h1><span anvil:dom-node="title">Ready playbooks</span></h1><p class="mgp-lead"><span anvil:dom-node="line"></span></p></div>
+          <div class="mgp-for"><a class="mgp-back" href="#tools" anvil:name="back_link"><i class="ic ic-back"></i><span anvil:dom-node="back_t">Toolbox</span></a><anvil-component type="Label" name="plan_label" prop:role='["mgp-plan"]'></anvil-component></div>
+        </header>
+        <p class="mgp-note" anvil:name="example_note">You can try everything here. It's an example, so nothing you change is saved. <a href="#build">Build your own playbook</a></p>
+        <p class="mgp-note" anvil:name="local_note">What you fill in stays in this browser. <a href="#auth/signup">Create a free account</a> to keep it.</p>
+        <div class="mgp-packtabs"><anvil-component type="RepeatingPanel" name="packs_panel" prop:item_template="Marguru.Items.ToolRow" prop:role='["mgp-packlinks"]'></anvil-component></div>
+        <p class="mgp-note" anvil:name="lock_note"><span anvil:dom-node="lock_t"></span> <button type="button" class="mgp-link" anvil:on-dom:click="self.unlock_click">See what's included</button></p>
+        <p class="mgp-small" anvil:dom-node="fit"></p>
+        <anvil-component type="RepeatingPanel" name="prompts_panel" prop:item_template="Marguru.Items.PackPrompt" prop:role='["mgp-pps"]'></anvil-component>
+        <p class="mgp-small" anvil:dom-node="note"></p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

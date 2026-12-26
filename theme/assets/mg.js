@@ -37,6 +37,9 @@
   MG.REPEAT = [['once', 'Once'], ['sometimes', 'A few times a year'], ['often', 'Monthly or more']];
   MG.VOICES = [['warm', 'Warm & friendly'], ['premium', 'Premium & calm'], ['bold', 'Bold & funny'], ['expert', 'Expert & no-nonsense']];
   MG.HOURS = [['1', 'About 1 hour'], ['2', 'About 2 hours'], ['4', '4 hours or more']];
+  /* Which rules apply (mg-plus.js RULES) and whether prompts come as French and English pairs (mg-steps.js PAIR) */
+  MG.PLACES = [['qc', 'Québec'], ['ca', 'Elsewhere in Canada'], ['us', 'United States'], ['other', 'Somewhere else']];
+  MG.LANGS = [['en', 'English'], ['pair', 'French and English']];
   MG.HAS = [['site', 'A website'], ['gbp', 'A Google Business Profile'], ['social', 'Instagram / Facebook / TikTok'], ['email', 'An email list'],
     ['reviews', '10+ Google reviews'], ['photos', 'Good photos or videos']];
   MG.CHANNELS = [['maps', 'Google Maps & reviews'], ['site', 'Website'], ['seo', 'SEO'], ['gads', 'Google Ads'], ['social', 'Social ads'],
@@ -97,7 +100,8 @@
       goal: p.goal || 'calls', goalText: GOAL_TEXT[p.goal] || GOAL_TEXT.calls,
       budget: p.budget || '0', budgetText: BUDGET_TEXT[p.budget] || BUDGET_TEXT['0'], paid: (p.budget || '0') !== '0',
       voiceText: VOICE_TEXT[p.voice] || VOICE_TEXT.warm, tried: String(p.tried || '').trim(), site: String(p.site_url || '').trim(),
-      like: String(p.voice_like || '').trim(), never: String(p.voice_never || '').trim(), sample: String(p.voice_sample || '').trim()
+      like: String(p.voice_like || '').trim(), never: String(p.voice_never || '').trim(), sample: String(p.voice_sample || '').trim(),
+      rev: Number(p.rev) || 1, pair: p.lang === 'pair'  // rev 2 (2026-12-26): newer names in two prompts; plans saved earlier keep their exact text
     };
     var text = (String(p.what || '') + ' ' + String(p.name || '')).toLowerCase();
     v.housing = p.type === 'realestate' || /\b(rent|rental|apartment|condo|housing|real estate|realtor|mortgage)/.test(text);
@@ -127,6 +131,8 @@
 
   var ASK = 'If something important is missing or unclear, ask me up to 3 short questions before you start. ' +
     'Never invent facts about my business (reviews, awards, years, numbers): leave [brackets] where I must fill something in.';
+
+  MG.ASK = ASK;
 
   function P(o) { return o; }
   /* Each prompt: id, stage, rank (lower = do sooner), title, time, level (1 easy .. 3 involved), why, get (what you'll get),
@@ -253,11 +259,11 @@
       when: function (v) { return v.local; },
       why: 'Directories, maps apps and review sites that show different names, addresses or phone numbers confuse customers and search engines. Agencies call this "citation cleanup" and charge for it.',
       get: 'The exact name, address, phone and hours format to use, and a checklist of the listings that matter for your type of business.',
-      next: 'Work through the list a few at a time. Start with Apple Business Connect, Bing Places and the biggest review site in your field.',
+      next: 'Work through the list a few at a time. Start with Apple Business (called Apple Business Connect until April 2026), Bing Places and the biggest review site in your field.',
       text: function (v) {
         return 'Act as a local SEO specialist doing a citation audit.\n\n' + v.brief +
           '\n\n1. Write the exact NAP+W block (Name, Address, Phone, Website) and hours format I should copy everywhere so every listing matches, character for character.\n' +
-          '2. List the 20 most important places a ' + v.typeLabel.toLowerCase() + ' in ' + v.where + ' should be listed: general ones (Apple Business Connect, Bing Places, Facebook, Yelp...), plus the industry and local directories that matter for us. For each: why it matters and whether it is free.\n' +
+          '2. List the 20 most important places a ' + v.typeLabel.toLowerCase() + ' in ' + v.where + ' should be listed: general ones (' + (v.rev >= 2 ? 'Apple Business' : 'Apple Business Connect') + ', Bing Places, Facebook, Yelp...), plus the industry and local directories that matter for us. For each: why it matters and whether it is free.\n' +
           '3. A checklist for fixing a wrong or duplicate listing.\n\nMark anything you aren\'t sure exists in my area as "check".\n' + ASK;
       } }),
 
@@ -458,7 +464,7 @@
       next: 'Check eligibility on Google\'s Local Services Ads site for your category and area before preparing anything.',
       text: function (v) {
         return 'Act as a PPC specialist who manages Google Local Services Ads.\n\n' + v.brief +
-          '\n\n1. Explain Local Services Ads in plain words: how they differ from regular search ads, paying per lead, disputing bad leads, and the badges (Google Guaranteed / Google Screened).\n' +
+          '\n\n1. Explain Local Services Ads in plain words: how they differ from regular search ads, paying per lead, disputing bad leads, and the ' + (v.rev >= 2 ? 'Google Verified badge' : 'badges (Google Guaranteed / Google Screened)') + '.\n' +
           '2. Tell me whether a ' + v.typeLabel.toLowerCase() + ' like mine is likely to be eligible in ' + v.where + ', and say clearly that I must confirm on Google\'s Local Services Ads site because categories differ by country.\n' +
           '3. List the verification steps and documents I would likely need (licences, insurance, background checks).\n' +
           '4. How to compare cost per lead against my regular Google Ads.\n' + ASK;
@@ -624,6 +630,11 @@
       } })
   ];
 
+  /* Shown on the card of a plan saved before rev 2 (its prompt text stays as it was; saving the details again updates it). */
+  MG.STALE = {
+    citations: 'Since this prompt was written, Apple Business Connect became Apple Business (April 2026). Look for that name.',
+    lsa: 'Since this prompt was written, the Google Guaranteed and Google Screened badges became one badge, Google Verified (from October 2025). Ask about that one.'
+  };
   var BY_ID = {};
   MG.PROMPTS.forEach(function (p) { BY_ID[p.id] = p; });
   MG.prompt = function (id) { return BY_ID[id] || null; };
@@ -636,7 +647,7 @@
     var stages = MG.STAGES.map(function (s) {
       var ps = all.filter(function (p) { return p.stage === s.id; }).sort(function (a, b) { return a.rank - b.rank; }).map(function (p) {
         n += 1;
-        var o = { id: p.id, stage: p.stage, rank: p.rank, n: n, title: p.title, time: p.time, level: p.level, why: p.why, get: p.get, next: p.next, text: p.text(v) };
+        var o = { id: p.id, stage: p.stage, rank: p.rank, n: n, title: p.title, time: p.time, level: p.level, why: p.why, get: p.get, next: p.next, text: p.text(v) + (v.pair && MG.pairText ? MG.pairText(p.id) : ''), stale: v.rev < 2 && MG.STALE[p.id] || '' };
         flat.push(o);
         return o;
       });
@@ -833,7 +844,7 @@
   MG.tipOfDay = function () { var d = new Date(); return MG.TIPS[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % MG.TIPS.length]; };
 
   /* Profile cleaning in the browser (the server cleans again). */
-  MG.blank = function () { return { name: '', what: '', type: '', reach: 'visit', where: '', customer: '', price: '', repeat: 'sometimes', goal: 'calls', budget: '300', edge: '', competitors: '', voice: 'warm', has: {}, tried: '', site_url: '', hours: '2', voice_like: '', voice_never: '', voice_sample: '' }; };
+  MG.blank = function () { return { name: '', what: '', type: '', reach: 'visit', where: '', customer: '', price: '', repeat: 'sometimes', goal: 'calls', budget: '300', edge: '', competitors: '', voice: 'warm', has: {}, tried: '', site_url: '', hours: '2', voice_like: '', voice_never: '', voice_sample: '', place: '', lang: 'en', rev: 2 }; };
 
   /* Links that open an AI chat with the prompt typed in. Copying always happens too, as a fallback. */
   MG.openUrl = function (where, text) {
@@ -858,7 +869,7 @@
   MG.confetti = function (from) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
-    var colors = ['#c93a20', '#ffd84d', '#2f6b4f', '#1b1a17', '#f8ddd3'];
+    var colors = ['#0057ff', '#c7ff4a', '#111111', '#ffffff', '#7fa8ff'];
     for (var i = 0; i < 34; i++) {
       var c = document.createElement('i');
       c.className = 'mg-confetti';
@@ -895,7 +906,7 @@
     ics: function (profile, url) { MG.ics(JSON.parse(profile), url); return true; },
     data: function () {
       return JSON.stringify({ TYPES: MG.TYPES, REACH: MG.REACH, GOALS: MG.GOALS, BUDGETS: MG.BUDGETS, REPEAT: MG.REPEAT, VOICES: MG.VOICES, HOURS: MG.HOURS,
-        HAS: MG.HAS, CHANNELS: MG.CHANNELS, STAGES: MG.STAGES, TIPS: MG.TIPS, EXAMPLE: MG.EXAMPLE, BLANK: MG.blank() });
+        PLACES: MG.PLACES, LANGS: MG.LANGS, HAS: MG.HAS, CHANNELS: MG.CHANNELS, STAGES: MG.STAGES, TIPS: MG.TIPS, EXAMPLE: MG.EXAMPLE, BLANK: MG.blank() });
     }
   };
 })();

@@ -13,7 +13,9 @@ from . import common as C
 from .Plans import _own
 
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
-KEYS = ("calls", "enquiries", "customers", "sales", "reviews", "spend")  # the only numbers a month can hold
+KEYS = ("calls", "enquiries", "customers", "sales", "reviews", "spend",
+        # Real numbers check-in (2026-12-26): what each paid channel cost, and the enquiries that named it
+        "gads_spend", "gads_leads", "social_spend", "social_leads", "print_spend", "print_leads", "other_spend", "other_leads")
 MAX_MONTHS = 36
 MAX_VALUE = 1_000_000_000
 NOT_READY = "Monthly numbers are still being switched on. Please try again in a little while."

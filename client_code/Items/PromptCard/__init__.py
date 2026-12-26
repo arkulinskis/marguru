@@ -2,7 +2,7 @@ from anvil import *
 import anvil.js
 
 from ._anvil_designer import PromptCardTemplate
-from ... import mg, state
+from ... import mg, router, state
 
 LEVELS = ["", "Easy", "Some effort", "Involved"]
 
@@ -39,8 +39,7 @@ class PromptCard(PromptCardTemplate):
         self.note_area.text = self.host.progress()["notes"].get(self.pid, "")
         self.note_open = False
         self.fus = list(getattr(self.host, "followups", None) or [])[:4]
-        for i in range(4):
-            node = n["fu%d" % i]
+        for i, node in enumerate((n["fu0"], n["fu1"], n["fu2"], n["fu3"])):
             if i < len(self.fus):
                 node.innerHTML = '<i class="ic ic-copy"></i>'
                 node.appendChild(anvil.js.window.document.createTextNode(self.fus[i]["label"]))
@@ -48,7 +47,29 @@ class PromptCard(PromptCardTemplate):
                 node.style.display = "none"
         if not self.fus:
             n["fix"].style.display = "none"
+        self._extras()
         self.draw()
+
+    def _extras(self):
+        """2026-12-26: the 30-minute version, a note when a name in an older prompt has changed, the rules that count here,
+        and the way back in for the AI's answer (#check)."""
+        n, key = self.dom_nodes, self.host.b.key
+        n["stale"].textContent = self.item["p"].get("stale") or ""
+        n["stale"].style.display = "" if self.item["p"].get("stale") else "none"
+        one = mg.tool("steps", pid=self.pid)
+        n["half"].style.display = "" if one else "none"
+        if one:
+            n["h0"].textContent, n["h1"].textContent, n["h2"].textContent = one["do"]
+            n["h_end"].textContent = one["done"]
+        rules = mg.tool("rules", profile=self.host.b.profile, pid=self.pid)["rules"]
+        n["rules"].style.display = "" if rules else "none"
+        n["rules_n"].textContent = state.plural(len(rules), "rule") + " before you publish"
+        for r in rules:
+            li = anvil.js.window.document.createElement("li")
+            li.textContent = "%s (%s)" % (r["title"], r["where"])
+            n["rules_l"].appendChild(li)
+        n["rules_a"].setAttribute("href", router.href("rules", key))
+        n["check"].setAttribute("href", router.href("check", key, self.pid))
 
     def draw(self, stamping=False):
         pr = self.host.progress()

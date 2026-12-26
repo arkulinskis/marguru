@@ -1,18 +1,8 @@
 from anvil import *
-import datetime
-
 import anvil.js
-import anvil.server
 
 from ._anvil_designer import PlanTemplate
-from ... import mg, router, state
-
-EXAMPLE_PROGRESS = {"done": {"brief": "1", "customer": "1"}, "star": ["gbp"], "notes": {}}
-
-
-def _clean(pr):
-    pr = pr if isinstance(pr, dict) else {}
-    return {"done": dict(pr.get("done") or {}), "star": list(pr.get("star") or []), "notes": dict(pr.get("notes") or {})}
+from ... import book, mg, router, state
 
 
 class Plan(PlanTemplate):
@@ -21,6 +11,7 @@ class Plan(PlanTemplate):
     or the built-in example (progress kept in memory). Binder tabs = the 8 stages; each prompt card (Items/PromptCard)
     can be copied, opened in ChatGPT / Claude (copied too), starred, noted and ticked done. The router sends
     #plan/<id> to sign-in for visitors, and #plan/local to #build when this browser has no plan.
+    2026-12-26: "This week's one thing" on top (Components/OneThing), French and English pairs, client_code/book.py.
     2026-11-20: "Set up your AI once" (mg.instructions), follow-up chips on each card (self.followups),
     "By stage | By week" (mg.weeks: 12 weeks that fit the profile's hours, Items/WeekCard + .ics reminder) and links to
     #numbers (Pages/Scores)."""
@@ -32,27 +23,17 @@ class Plan(PlanTemplate):
         state.heading(self.name_title, 1)
         state.heading(self.stage_title, 2)
         state.set_control_attr(self.delete_button, "aria-label", "Delete this plan")
-        self.next_panel.add_event_handler("x-jump", self._jump)
         self.tabs_panel.add_event_handler("x-stage", self._tab)
         self.plan: dict = {}
         self.start = ""
         self.setup_open = False
-        if self.kind == "example":
-            self.plan = {"id": None, "profile": mg.example(), "progress": _clean(EXAMPLE_PROGRESS)}
-            # the example started last week, so "This week" is week 2
-            self.start = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).isoformat()[:19] + "Z"
-        elif self.kind == "local":
-            g = mg.store_get("guestPlan") or {}
-            self.plan = {"id": None, "profile": g.get("profile") or mg.blank(), "progress": _clean(g.get("progress"))}
-            self.start = g.get("created") or g.get("updated") or ""
-        else:
-            r = anvil.server.call("get_plan", arg)
-            if not isinstance(r, dict) or not r.get("ok"):
-                self.book_part.visible = False
-                return
-            self.plan = r["plan"]
-            self.plan["progress"] = _clean(self.plan.get("progress"))
-            self.start = self.plan.get("created") or ""
+        b = book.open((arg,))
+        if b is None:
+            self.book_part.visible = False
+            return
+        self.b = state.loose(b)
+        self.plan = {"id": b.id, "profile": b.profile, "progress": b.progress}
+        self.start = b.start
         self.missing.visible = False
         self.stage = mg.store_get("stage." + (self.plan.get("id") or self.kind))
         self.view = mg.store_get("view." + (self.plan.get("id") or self.kind)) or "stage"
@@ -63,25 +44,8 @@ class Plan(PlanTemplate):
         return self.plan["progress"]
 
     def persist(self, pid, field, value):
-        pr = self.progress()
-        if field == "done":
-            if value:
-                pr["done"][pid] = mg.now_iso()
-            else:
-                pr["done"].pop(pid, None)
-        elif field == "star":
-            pr["star"] = [s for s in pr["star"] if s != pid] + ([pid] if value else [])
-        elif field == "note":
-            if value:
-                pr["notes"][pid] = value
-            else:
-                pr["notes"].pop(pid, None)
-        if self.kind == "local":
-            g = mg.store_get("guestPlan") or {}
-            g["progress"] = pr
-            mg.store_set("guestPlan", g)
-        elif self.kind == "server":
-            state.call_quiet("set_step", self.plan["id"], pid, field, value)
+        if self.b.persist(pid, field, value) and field == "done":
+            self._one()
 
     def track(self, pid):
         """Anonymous count of copied prompts (admin -> Prompts)."""
@@ -132,11 +96,14 @@ class Plan(PlanTemplate):
         state.set_attr(self.numbers_link2, "href", num)
         self._setup()
         self._progress_bar()
-        nxt = self._next_up()
-        self.next_part.visible = bool(nxt)
-        self.all_done.visible = not nxt
-        self.next_panel.items = [{"id": p["id"], "k": ("Next up" if i == 0 else "Then") + " · " + p["time"], "title": p["title"],
-                                  "stage": mg.stage_title(p["stage"])} for i, p in enumerate(nxt)]
+        self._one()
+        pair = pf.get("lang") == "pair"
+        for node, on in ((self.dom_nodes["lang_en"], not pair), (self.dom_nodes["lang_pair"], pair)):
+            node.classList.toggle("on", on)
+            node.setAttribute("aria-pressed", "true" if on else "false")
+        self.dom_nodes["lang_note"].textContent = ("Every prompt asks for French first, written for Québec, then English. This site stays in English."
+                                                   if pair else "")
+        state.set_attr(self.tools_link, "href", router.href("tools", self.b.key))
         self._tabs()
         self._sheet()
         self._show_view()
@@ -228,9 +195,39 @@ class Plan(PlanTemplate):
         box.setAttribute("aria-valuemin", "0")
         box.setAttribute("aria-valuemax", "100")
 
-    def _next_up(self):
+    def _one(self):
+        """This week's one thing (Components/OneThing). It goes when the whole playbook is done."""
         d = self.progress()["done"]
-        return [p for p in self.book["first"] if p["id"] not in d][:3]
+        left = [p for p in self.book["prompts"] if p["id"] not in d]
+        self.one_part.visible = bool(left)
+        self.all_done.visible = not left
+        if left:
+            self.one_thing.show(self.b, on_stage=self._from_bench, on_card=self.jump_to, on_change=self._one_changed)
+
+    def _from_bench(self, stage_id):
+        if any(s["id"] == stage_id for s in self.book["stages"]):
+            self._set_view("stage")
+            self.show_stage(stage_id, top=True)
+
+    def _one_changed(self):
+        self._progress_bar()
+        self._tabs()
+        self._sheet()
+        if self.view == "week":
+            self._weeks()
+
+    def _lang(self, lang):
+        if (self.plan["profile"].get("lang") or "en") == lang:
+            return
+        if self.b.set_profile(lang=lang):
+            self.plan["profile"] = self.b.profile
+            self.draw()
+
+    def lang_en_click(self, event):
+        self._lang("en")
+
+    def lang_pair_click(self, event):
+        self._lang("pair")
 
     def _tabs(self, refocus=False):
         key = state.focus_key() if refocus else None
@@ -278,7 +275,7 @@ class Plan(PlanTemplate):
     def _tab(self, stage, **event_args):
         self.show_stage(stage)
 
-    def _jump(self, pid, **event_args):
+    def _jump(self, pid):
         for p in self.book["prompts"]:
             if p["id"] == pid and p["stage"] != self.stage:
                 self.show_stage(p["stage"])

@@ -1,0 +1,34 @@
+<anvil-form layout="Marguru.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap mgp-page">
+      <div anvil:name="missing" class="ui-empty pl-missing">
+        <i class="ic ic-note"></i>
+        <h2>We couldn't open that plan</h2>
+        <p>It may have been deleted, or it belongs to another account.</p>
+        <a class="ui-btn primary" href="#home">Go to your desk</a>
+      </div>
+      <div anvil:name="main_part">
+        <header class="mgp-head">
+          <div><h1>You and three neighbours</h1><p class="mgp-lead">Look them up the way a customer would: Google, their website, their posts. Fill in what you see. Marguru collects nothing about them.</p></div>
+          <div class="mgp-for"><a class="mgp-back" href="#tools" anvil:name="back_link"><i class="ic ic-back"></i><span anvil:dom-node="back_t">Toolbox</span></a><anvil-component type="Label" name="plan_label" prop:role='["mgp-plan"]'></anvil-component></div>
+        </header>
+        <p class="mgp-note" anvil:name="example_note">You can try everything here. It's an example, so nothing you change is saved. <a href="#build">Build your own playbook</a></p>
+        <p class="mgp-note" anvil:name="local_note">What you fill in stays in this browser. <a href="#auth/signup">Create a free account</a> to keep it.</p>
+        <div class="mgp-names">
+          <label class="ui-field"><span>Neighbour 1</span><anvil-component type="TextBox" name="name_1" prop:placeholder="Their name"></anvil-component><anvil-component type="TextBox" name="promise_1" prop:placeholder="Their main promise, in their words"></anvil-component></label>
+          <label class="ui-field"><span>Neighbour 2</span><anvil-component type="TextBox" name="name_2" prop:placeholder="Their name"></anvil-component><anvil-component type="TextBox" name="promise_2" prop:placeholder="Their main promise, in their words"></anvil-component></label>
+          <label class="ui-field"><span>Neighbour 3</span><anvil-component type="TextBox" name="name_3" prop:placeholder="Their name"></anvil-component><anvil-component type="TextBox" name="promise_3" prop:placeholder="Their main promise, in their words"></anvil-component></label>
+        </div>
+        <p class="mgp-small">Press a square to change it: ?, Yes, No.</p>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Marguru.Items.NeighbourRow" prop:role='["mgp-nrs"]'></anvil-component>
+        <section class="mgp-gapbox" aria-live="polite">
+          <h2 anvil:dom-node="g_title"></h2><p anvil:dom-node="g_text"></p><p class="mgp-how" anvil:dom-node="g_act"></p>
+          <div class="ui-row">
+            <anvil-component type="Button" name="first_button" prop:text="Make it this week's one thing" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+            <anvil-component type="Button" name="copy_button" prop:text="Copy my notes for the AI" prop:role='["btn", "ic-copy"]'></anvil-component>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

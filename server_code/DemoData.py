@@ -7,6 +7,7 @@ them "Example"): they show the format and the kind of habits that work, not real
 """
 import datetime as dt
 
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -64,6 +65,13 @@ def state():
 
 def ensure_loaded():
     """Called by the main data callables: loads the demo once, unless an admin removed it."""
+    if state() == "never":
+        _first_load()
+
+
+@tables.in_transaction
+def _first_load():
+    """Two first visits at the same moment: the second one waits, looks again and finds the examples there."""
     if state() == "never":
         load()
 

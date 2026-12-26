@@ -115,6 +115,63 @@ db_schema:
     indexes: []
     server: full
     title: Feedback
+  lifetime_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 90
+      name: amount
+      type: number
+    - admin_ui:
+        order: 4
+        width: 70
+      name: currency
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Lifetime purchases
   plans:
     client: none
     columns:
@@ -363,6 +420,39 @@ db_schema:
     indexes: []
     server: full
     title: Wins
+  worksheets:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: plan
+      target: plans
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 4
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Worksheets
 metadata:
   description: Describe your business and get copy-ready AI prompts for ads, Google Maps, SEO, content and reporting, in the
     order an ad agency would do the work.
@@ -371,6 +461,8 @@ metadata:
 name: Marguru
 native_deps:
   head_html: |
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <script src="_/theme/legal-kit.js?v=a2e2d1d596"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/marguru.json and run seo.py, not here) -->
     <link rel="canonical" href="https://marguru.yourupskill.com/">
@@ -408,7 +500,6 @@ native_deps:
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=d9910dfea1">
     <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=5153a18e6f">
     <script>
@@ -430,7 +521,11 @@ native_deps:
     <link rel="stylesheet" href="_/theme/icons.css?v=ac4b0b42ca">
     <link rel="stylesheet" href="_/theme/app.css?v=27f6345d28">
     <script src="_/theme/app-kit.js?v=c8ec6ffe3c"></script>
-    <script src="_/theme/mg.js?v=0103f2ad74"></script>
+    <script src="_/theme/mg.js?v=71d2bb30e3"></script>
+    <script src="_/theme/mg-steps.js?v=2efd7012e6"></script>
+    <script src="_/theme/mg-plus.js?v=226ec92c60"></script>
+    <script defer src="_/theme/mg-nd.js?v=341b364e9f"></script>
+    <link rel="stylesheet" href="_/theme/mg-plus.css?v=79a53c3873">
 package_name: Marguru
 runtime_options:
   client_version: '3'

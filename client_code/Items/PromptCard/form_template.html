@@ -10,6 +10,7 @@
       <button type="button" class="pc-star" anvil:dom-node="star" anvil:on-dom:click="self.star_click" aria-label="Star this prompt"><i class="ic ic-star"></i></button>
     </div>
     <p class="pc-why"><b>Why agencies do this:</b> <span anvil:dom-node="why"></span></p>
+    <p class="mgp-stale" anvil:dom-node="stale"></p>
     <div class="pc-prompt closed" anvil:dom-node="box"><pre><span anvil:dom-node="pre_a"></span><span class="pc-brief" anvil:dom-node="chip"><i class="ic ic-note"></i><span anvil:dom-node="chip_t"></span></span><span anvil:dom-node="pre_b"></span></pre></div>
     <button type="button" class="pc-more" anvil:dom-node="more" anvil:on-dom:click="self.more_click">Show the full prompt</button>
     <div class="pc-get"><p><b>You get:</b> <span anvil:dom-node="get"></span></p><p><b>Then:</b> <span anvil:dom-node="next"></span></p></div>
@@ -21,6 +22,17 @@
       <button type="button" class="ui-btn ghost sm" anvil:dom-node="note_btn" anvil:on-dom:click="self.note_click"><i class="ic ic-note"></i><span anvil:dom-node="note_t">Note</span></button>
       <label class="pc-done"><input type="checkbox" anvil:dom-node="done" anvil:on-dom:change="self.done_change">Done</label>
     </div>
+    <details class="pc-fix mgp-half" anvil:dom-node="half">
+      <summary><i class="ic ic-clock"></i>Only have 30 minutes?</summary>
+      <ol class="mgp-steps"><li anvil:dom-node="h0"></li><li anvil:dom-node="h1"></li><li anvil:dom-node="h2"></li></ol>
+      <p class="mgp-one-end"><b>Stop when:</b> <span anvil:dom-node="h_end"></span></p>
+    </details>
+    <details class="pc-fix" anvil:dom-node="rules">
+      <summary><i class="ic ic-shield"></i><span anvil:dom-node="rules_n"></span></summary>
+      <ul class="mgp-rl" anvil:dom-node="rules_l"></ul>
+      <p class="mgp-small"><a href="#rules" anvil:dom-node="rules_a">Read them, with sources</a></p>
+    </details>
+    <p class="mgp-back-in"><a class="mgp-link" href="#check" anvil:dom-node="check"><i class="ic ic-check"></i>Got the answer? Check it before you publish</a></p>
     <details class="pc-fix" anvil:dom-node="fix">
       <summary><i class="ic ic-wand"></i>Answer not right?</summary>
       <p class="pc-fix-p">Copy a follow-up and paste it into the same chat, right after the answer.</p>

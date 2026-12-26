@@ -1,0 +1,26 @@
+<section class="mgp-audit" aria-label="Six questions about your marketing">
+  <div class="mgp-audit-main">
+    <div anvil:dom-node="ask">
+      <p class="mgp-count" anvil:dom-node="count" aria-live="polite"></p>
+      <h2 anvil:dom-node="q" tabindex="-1"></h2>
+      <anvil-component type="RepeatingPanel" name="options_panel" prop:item_template="Marguru.Items.AuditOption" prop:role='["mgp-aos"]'></anvil-component>
+      <button type="button" class="mgp-link" anvil:dom-node="back" anvil:on-dom:click="self.back_click"><i class="ic ic-back"></i>Previous question</button>
+      <p class="mgp-small" anvil:dom-node="promise">No email, no sign-up. Your answers stay in this browser.</p>
+    </div>
+    <div anvil:dom-node="result">
+      <h2 anvil:dom-node="r_title" tabindex="-1"></h2>
+      <p class="mgp-r-why" anvil:dom-node="r_why"></p>
+      <div anvil:dom-node="r_do">
+        <p class="mgp-r-do"><b>Start with 30 minutes:</b> <span anvil:dom-node="r_step"></span></p>
+        <div class="ui-row"><anvil-component type="Button" name="first_button" prop:text="Make this my first thing" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component></div>
+      </div>
+      <p class="mgp-small"><b>Why this answer:</b> <span anvil:dom-node="r_rule"></span></p>
+      <div anvil:dom-node="r_ok_box"><h3>You're fine here</h3><ul class="mgp-ok" anvil:dom-node="r_ok"></ul></div>
+      <button type="button" class="mgp-link" anvil:dom-node="again" anvil:on-dom:click="self.again_click"><i class="ic ic-refresh"></i>Answer again</button>
+    </div>
+  </div>
+  <div class="mgp-audit-side">
+    <div class="mgp-bench" anvil:dom-node="bench"></div>
+    <p class="mgp-cap" anvil:dom-node="cap" aria-live="polite"></p>
+  </div>
+</section>

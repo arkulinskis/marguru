@@ -37,6 +37,11 @@ class Admin(AdminTemplate):
             d["demo"]["state"], d["demo"]["counts"].get("users", 0))
 
     # ---- feedback
+    @handle("lifetime_button", "click")
+    def lifetime_button_click(self, **event_args):
+        from ...Dialogs.LifetimeSales import LifetimeSales
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
+
     def _feedback(self):
         d = state.call("list_feedback", None)
         self._fb = d

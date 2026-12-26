@@ -12,6 +12,7 @@ never edit them without checking a primary source). Everything here passes JSON 
     mg.instructions(p)      "Set up your AI once": the custom instructions text (Sound like you, 2026-11-20)
     mg.followups(p)         [{id, label, text}]: the "Answer not right?" follow-ups on every prompt card
     mg.weeks(p, pr, start)  Your week: {weeks: [{n, start, range, items, mins, cap, now, past}], current, hours, cycle, left}
+    mg.tool(name, **args)   the tools next to the playbook (theme/assets/mg-plus.js, FN lists the names): "one", "audit", "check" ...
     mg.ics(p, url)          downloads the weekly calendar reminder (.ics, 12 weeks)
 """
 import datetime
@@ -107,6 +108,17 @@ def weeks(profile, progress, start_iso):
 
 def ics(profile, url):
     window.MG.json.ics(json.dumps(profile or {}), url)
+
+
+def tool(name, **args):
+    """One door to mg-plus.js: mg.tool("audit", answers={...}) -> plain dicts and lists."""
+    return json.loads(window.MG.json.plus(name, json.dumps(args)))
+
+
+def bench(node, data, on_pick=None):
+    """The 3D workbench (theme/assets/mg-nd.js). data = {stages: [{id, done, total}], lift: stage id or ""}."""
+    if window.get("MGBench"):
+        window.MGBench.show(node, json.dumps(data), on_pick)
 
 
 def plan_url(kind, plan_id=None):

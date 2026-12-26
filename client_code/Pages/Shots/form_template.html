@@ -1,0 +1,26 @@
+<anvil-form layout="Marguru.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap mgp-page">
+      <div anvil:name="missing" class="ui-empty pl-missing">
+        <i class="ic ic-note"></i>
+        <h2>We couldn't open that plan</h2>
+        <p>It may have been deleted, or it belongs to another account.</p>
+        <a class="ui-btn primary" href="#home">Go to your desk</a>
+      </div>
+      <div anvil:name="main_part">
+        <header class="mgp-head">
+          <div><h1>Ten photos, one phone</h1><p class="mgp-lead">Print the list or keep it open while you walk around. Daylight, flash off, and wipe the lens first.</p></div>
+          <div class="mgp-for"><a class="mgp-back" href="#tools" anvil:name="back_link"><i class="ic ic-back"></i><span anvil:dom-node="back_t">Toolbox</span></a><anvil-component type="Label" name="plan_label" prop:role='["mgp-plan"]'></anvil-component></div>
+        </header>
+        <p class="mgp-note" anvil:name="example_note">You can try everything here. It's an example, so nothing you change is saved. <a href="#build">Build your own playbook</a></p>
+        <p class="mgp-note" anvil:name="local_note">What you fill in stays in this browser. <a href="#auth/signup">Create a free account</a> to keep it.</p>
+        <div class="ui-row mgp-gap mgp-noprint">
+          <anvil-component type="Label" name="done_label" prop:role='["mgp-strong"]'></anvil-component>
+          <anvil-component type="Button" name="print_button" prop:text="Print the list" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="shots_panel" prop:item_template="Marguru.Items.ShotRow" prop:role='["mgp-shots"]'></anvil-component>
+        <p class="mgp-small">Ask people before you photograph them, and again before you publish. For children, ask a parent. Google suggests at least three photos each of the outside, the inside, what you sell and the team (<a href="https://support.google.com/business/answer/6123536" target="_blank" rel="noopener">Google: photo tips</a>).</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

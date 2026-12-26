@@ -34,6 +34,10 @@
             <h2 id="sc-form-h">Fill in a month</h2>
             <label class="ui-field"><span>Month</span><anvil-component type="DropDown" name="month_dd"></anvil-component></label>
             <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Marguru.Items.ScoreField" prop:role='["sc-fields"]'></anvil-component>
+            <details class="mgp-money" anvil:dom-node="money"><summary>Where the money went <em>(optional)</em></summary>
+              <p class="ui-hint">What you paid this month, and how many people said that's how they found you. Ask everyone; it's the only way to know.</p>
+              <anvil-component type="RepeatingPanel" name="money_panel" prop:item_template="Marguru.Items.ScoreField" prop:role='["mgp-money-f"]'></anvil-component>
+            </details>
             <label class="ui-field sc-note-field"><span>What we did this month <em>(optional)</em></span><anvil-component type="TextArea" name="note_box" prop:placeholder="New window sign; 2 Instagram reels; replied to every review"></anvil-component></label>
             <div class="sc-actions">
               <anvil-component type="Button" name="save_button" prop:text="Save this month" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
@@ -55,6 +59,19 @@
             </div>
           </aside>
         </div>
+
+        <section class="mgp-checkin" aria-labelledby="mgp-ci-h">
+          <div><h2 id="mgp-ci-h" anvil:dom-node="ci_head"></h2><p anvil:dom-node="ci_text"></p><p class="mgp-small" anvil:dom-node="ci_sums"></p>
+            <div class="mgp-ci-in">
+              <label class="ui-field"><span>What's left of a sale after costs, in %</span><anvil-component type="TextBox" name="margin_box" prop:type="number" prop:placeholder="for example 60"></anvil-component></label>
+              <label class="ui-field"><span>Purchases per customer in a year</span><anvil-component type="TextBox" name="times_box" prop:type="number"></anvil-component></label>
+            </div>
+          </div>
+          <div>
+            <anvil-component type="RepeatingPanel" name="ci_panel" prop:item_template="Marguru.Items.CheckinRow"></anvil-component>
+            <p class="mgp-small">How we decide, from your last three saved months: two months of cost and no enquiry means stop. If an enquiry costs more than it's worth to you, stop. Less than half of that, keep. In between, or with one month only, wait. It's arithmetic with your numbers, not a prediction.</p>
+          </div>
+        </section>
 
         <section class="sc-hist" aria-labelledby="sc-hist-h">
           <h2 id="sc-hist-h">The last 6 months</h2>

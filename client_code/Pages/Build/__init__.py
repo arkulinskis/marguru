@@ -1,11 +1,12 @@
 from anvil import *
 
 from ._anvil_designer import BuildTemplate
-from ... import mg, router, state
+from ... import book, mg, router, state
 
 # choice groups: profile key -> (mg.DATA list, show the small sub-line)
 GROUPS = {"type": ("TYPES", True), "reach": ("REACH", True), "repeat": ("REPEAT", False), "goal": ("GOALS", False),
-          "budget": ("BUDGETS", False), "voice": ("VOICES", False), "hours": ("HOURS", False)}
+          "budget": ("BUDGETS", False), "voice": ("VOICES", False), "hours": ("HOURS", False),
+          "place": ("PLACES", False), "lang": ("LANGS", False)}
 HAS = ["site", "gbp", "social", "email", "reviews", "photos"]
 
 
@@ -31,13 +32,15 @@ class Build(BuildTemplate):
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         arg = args[0] if args else ""
-        self.plan_id = arg if arg and arg != "local" else None
+        self.plan_id = arg if arg and arg not in ("local", "audit") else None
+        self.audit = (mg.store_get(book.AUDIT_KEY) or {}) if arg == "audit" else {}
         self.boxes = {"name": (self.name_box, 80), "site_url": (self.site_box, 200), "what": (self.what_box, 200),
                       "where": (self.where_box, 120), "customer": (self.customer_box, 300), "price": (self.price_box, 9),
                       "edge": (self.edge_box, 300), "competitors": (self.competitors_box, 200), "tried": (self.tried_box, 400),
                       "voice_like": (self.like_box, 200), "voice_never": (self.never_box, 200), "voice_sample": (self.sample_box, 600)}
         self.panels = {"type": self.type_panel, "reach": self.reach_panel, "repeat": self.repeat_panel,
-                       "goal": self.goal_panel, "budget": self.budget_panel, "voice": self.voice_panel, "hours": self.hours_panel}
+                       "goal": self.goal_panel, "budget": self.budget_panel, "voice": self.voice_panel, "hours": self.hours_panel,
+                       "place": self.place_panel, "lang": self.lang_panel}
         self.checks = {"site": self.has_site, "gbp": self.has_gbp, "social": self.has_social, "email": self.has_email,
                        "reviews": self.has_reviews, "photos": self.has_photos}
         for key, (box, n) in self.boxes.items():
@@ -68,7 +71,10 @@ class Build(BuildTemplate):
             g = mg.store_get("guestPlan") or {}
             if g.get("profile"):
                 profile, editing = g["profile"], True
+        elif arg == "audit":
+            profile = mg.tool("auditProfile", answers=self.audit.get("answers") or {})
         self.editing = editing
+        self.old_rev = (profile or {}).get("rev") if editing else 2
         self.lead.text = ("Edit your plan. " if editing else "New plan, about 3 minutes. ") + LEAD
         label = "Save changes" if editing else "Build my playbook"
         self.save_button.text = label
@@ -77,6 +83,7 @@ class Build(BuildTemplate):
         p = mg.blank()
         p.update(profile or {})
         self.fill(p)
+        self.before = self.read()
 
     # ---- the form <-> a profile dict
     def fill(self, p):
@@ -107,6 +114,7 @@ class Build(BuildTemplate):
                 p[key] = "" if v is None else str(v)
         p.update(self.vals)
         p["has"] = {k: True for k, box in self.checks.items() if box.checked}
+        p["rev"] = 2  # today's wording of the prompts (mg.js)
         return p
 
     def update(self):
@@ -115,6 +123,17 @@ class Build(BuildTemplate):
         self.count_mob.text = str(c["prompts"])
         self.stages_line.text = "prompts across %d stages" % len(c["stages"])
         self.stage_panel.items = [{"text": "%s %d" % (s["title"], s["n"]), "role": ["badge"]} for s in c["stages"]]
+
+        s = mg.tool("strength", profile=self.read())
+        text = "%s brief: %d of %d details" % (s["level"], s["got"], s["total"])
+        tip = ("Next: %s. %s" % (s["next"]["label"].lower(), s["next"]["tip"])) if s["next"] else "Every prompt will start out knowing your business."
+        if s["blanks"]:
+            tip += " %s would still have a [bracket] about you." % state.plural(s["blanks"], "prompt")
+        n = self.dom_nodes
+        for bar, label, line in ((n["str_bar"], n["str_t"], n["str_tip"]), (n["str_bar2"], n["str_t2"], n["str_tip2"])):
+            bar.style.transform = "scaleX(%.3f)" % (float(s["got"]) / s["total"])
+            label.textContent = text
+            line.textContent = tip
 
     def _changed(self, **event_args):
         self.update()
@@ -153,13 +172,28 @@ class Build(BuildTemplate):
             return
         if not p.get("type"):
             p["type"] = "other"
+        if p == self.before and self.editing and self.old_rev != 2:
+            p.pop("rev")  # saved without a change: the prompts stay word for word as they were
         if state.me():
             r = state.call("save_plan", p, self.plan_id)
             if r:
+                if self._first():
+                    state.call("save_sheet", r["plan"]["id"], "week", {"first": self._first()})
+                    mg.store_set(book.AUDIT_KEY, {"answers": self.audit.get("answers")})
+                mg.store_set(book.LAST_KEY, r["plan"]["id"])
                 state.toast("Saved." if self.plan_id else "Your playbook is ready.", "ok")
                 router.go("plan", r["plan"]["id"])
         else:
             old = mg.store_get("guestPlan") or {}
             mg.store_set("guestPlan", {"profile": p, "progress": old.get("progress") or {"done": {}, "star": [], "notes": {}},
                                        "created": old.get("created") or mg.now_iso(), "updated": mg.now_iso()})
+            if self._first():
+                sheets = mg.store_get(book.SHEETS_KEY) or {}
+                sheets["week"] = {"first": self._first()}
+                mg.store_set(book.SHEETS_KEY, sheets)
+                mg.store_set(book.AUDIT_KEY, {"answers": self.audit.get("answers")})
             router.go("plan", "local")
+
+    def _first(self):
+        """The prompt the audit picked, when this playbook was started from it."""
+        return self.audit.get("first") if not self.editing else None

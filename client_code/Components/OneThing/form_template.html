@@ -1,0 +1,28 @@
+<section class="mgp-one" aria-labelledby="mgp-one-h">
+  <div class="mgp-one-side">
+    <div class="mgp-bench" anvil:dom-node="bench"></div>
+    <div class="mgp-stages" role="group" aria-label="The eight stages">
+      <button type="button" anvil:dom-node="s0" anvil:on-dom:click="self.stage_click" data-i="0"></button><button type="button" anvil:dom-node="s1" anvil:on-dom:click="self.stage_click" data-i="1"></button><button type="button" anvil:dom-node="s2" anvil:on-dom:click="self.stage_click" data-i="2"></button><button type="button" anvil:dom-node="s3" anvil:on-dom:click="self.stage_click" data-i="3"></button>
+      <button type="button" anvil:dom-node="s4" anvil:on-dom:click="self.stage_click" data-i="4"></button><button type="button" anvil:dom-node="s5" anvil:on-dom:click="self.stage_click" data-i="5"></button><button type="button" anvil:dom-node="s6" anvil:on-dom:click="self.stage_click" data-i="6"></button><button type="button" anvil:dom-node="s7" anvil:on-dom:click="self.stage_click" data-i="7"></button>
+    </div>
+  </div>
+  <div class="mgp-one-main">
+    <h2 id="mgp-one-h" anvil:dom-node="head">This week's one thing</h2>
+    <div anvil:dom-node="task">
+      <h3 class="mgp-one-title" anvil:dom-node="title" tabindex="-1"></h3>
+      <p class="mgp-one-why" anvil:dom-node="why"></p>
+      <ol class="mgp-steps"><li anvil:dom-node="d0"></li><li anvil:dom-node="d1"></li><li anvil:dom-node="d2"></li></ol>
+      <p class="mgp-one-end"><b>Stop when:</b> <span anvil:dom-node="finish"></span></p>
+      <div class="ui-row">
+        <anvil-component type="Button" name="copy_button" prop:text="Copy the prompt" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component>
+        <anvil-component type="Button" name="done_button" prop:text="Done" prop:role='["btn", "ic-check"]'></anvil-component>
+        <anvil-component type="Button" name="skip_button" prop:text="Not this week" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      </div>
+      <p class="mgp-one-more"><a href="#plan" anvil:dom-node="card_link" anvil:on-dom:click="self.card_click">See the whole prompt</a></p>
+    </div>
+    <div anvil:dom-node="rest">
+      <p class="mgp-one-why" anvil:dom-node="rest_t"></p>
+      <div class="ui-row"><anvil-component type="Button" name="more_button" prop:text="Do one more" prop:role='["btn", "ic-arrow"]'></anvil-component></div>
+    </div>
+  </div>
+</section>

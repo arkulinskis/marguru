@@ -20,6 +20,11 @@ from anvil.js import window
 _state = {"me": None}
 
 
+def loose(value):
+    """The value itself. For values whose type the code checker can't know (JavaScript nodes, plain dicts from JSON)."""
+    return value
+
+
 def me():
     return _state["me"]
 

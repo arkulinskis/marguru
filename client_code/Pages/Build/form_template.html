@@ -37,6 +37,10 @@
                 <anvil-component type="RepeatingPanel" name="reach_panel" prop:item_template="Marguru.Items.Choice" prop:role='["choices"]'></anvil-component>
               </div>
               <label class="ui-field"><span>Where exactly?</span><anvil-component type="TextBox" name="where_box" prop:placeholder="Verdun, Montréal (or: Canada and the US)"></anvil-component></label>
+              <div class="ui-field" role="radiogroup" aria-label="Which rules apply?"><span>Which country or province is that?</span>
+                <anvil-component type="RepeatingPanel" name="place_panel" prop:item_template="Marguru.Items.Choice" prop:role='["choices"]'></anvil-component>
+                <p class="ui-hint">Only used to show the rules that apply to you.</p>
+              </div>
               <label class="ui-field"><span>Who is your best customer?</span><anvil-component type="TextArea" name="customer_box" prop:placeholder="Young families within a 10-minute walk; parents ordering birthday cakes a week ahead"></anvil-component></label>
               <div class="bd-row">
                 <label class="ui-field"><span>Average sale, in dollars</span><anvil-component type="TextBox" name="price_box" prop:type="number" prop:placeholder="18"></anvil-component></label>
@@ -87,6 +91,10 @@
               <div class="ui-field" role="radiogroup" aria-label="How should your brand sound?"><span>How should your brand sound?</span>
                 <anvil-component type="RepeatingPanel" name="voice_panel" prop:item_template="Marguru.Items.Choice" prop:role='["choices"]'></anvil-component>
               </div>
+              <div class="ui-field" role="radiogroup" aria-label="Language of what the prompts write"><span>What should the prompts write in?</span>
+                <anvil-component type="RepeatingPanel" name="lang_panel" prop:item_template="Marguru.Items.Choice" prop:role='["choices"]'></anvil-component>
+                <p class="ui-hint">French and English: customers' texts come in French first, written for Québec, then in English. This site itself is in English only.</p>
+              </div>
               <div class="bd-voice">
                 <h3 class="bd-voice-h">Sound like you <em>(optional)</em></h3>
                 <p class="ui-hint">AI copy tends to sound like everyone else's. A few of your own words fix most of it: they go into every prompt and your "Set up your AI once" note.</p>
@@ -99,6 +107,7 @@
             </div>
           </section>
 
+          <div class="mgp-str-mob"><div class="mgp-str"><b anvil:dom-node="str_t2"></b><span class="pl-bar"><i anvil:dom-node="str_bar2"></i></span><p class="mgp-small" anvil:dom-node="str_tip2"></p></div></div>
           <div class="bd-mob">
             <div><anvil-component type="Label" name="count_mob" prop:role='["bd-mob-n"]'></anvil-component> <span class="small muted">prompts</span></div>
             <anvil-component type="Button" name="save_mob" prop:text="Build my playbook" prop:role='["btn", "btn-primary"]'></anvil-component>
@@ -111,6 +120,7 @@
             <anvil-component type="Label" name="count_big" prop:role='["bd-big"]'></anvil-component>
             <anvil-component type="Label" name="stages_line" prop:role='["bd-stages"]'></anvil-component>
             <anvil-component type="RepeatingPanel" name="stage_panel" prop:item_template="Marguru.Items.Text" prop:role='["bd-stg"]'></anvil-component>
+            <div class="mgp-str"><b anvil:dom-node="str_t"></b><span class="pl-bar"><i anvil:dom-node="str_bar"></i></span><p class="mgp-small" anvil:dom-node="str_tip"></p></div>
             <anvil-component type="Button" name="save_button" prop:text="Build my playbook" prop:role='["btn", "btn-primary", "btn-block", "btn-lg"]'></anvil-component>
             <p class="ui-hint bd-guest" anvil:name="guest_hint">No account needed. Your plan stays in this browser until you sign up.</p>
           </div>
