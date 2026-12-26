@@ -168,7 +168,7 @@ class Scores(ScoresTemplate):
         n["ci_head"].textContent = c["head"]
         n["ci_text"].textContent = c["text"]
         n["ci_sums"].textContent = c["sums"]
-        self.ci_panel.items = c["rows"]
+        self.ci_panel.items = [dict(r, example=self.kind == "example") for r in c["rows"]]
 
     # ---- helpers
     def _error(self, msg):

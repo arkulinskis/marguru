@@ -499,7 +499,7 @@
 
   /* ---------------------------------------------------------------- 4. Real numbers check-in: what to stop, by stated arithmetic.
      A month's numbers may hold <channel>_spend and <channel>_leads. money = {margin (%), times (purchases a year)} */
-  MG.CHANNEL_ROWS = [['gads', 'Google Ads', 'gplan'], ['social', 'Facebook, Instagram or TikTok ads', 'metatest'], ['print', 'Flyers, signs, local papers', 'utm'], ['other', 'Anything else you pay for', 'tracking']];
+  MG.CHANNEL_ROWS = [['gads', 'Google Ads', 'searchterms'], ['social', 'Facebook, Instagram or TikTok ads', 'metatest'], ['print', 'Flyers, signs, local papers', 'utm'], ['other', 'Anything else you pay for', 'tracking']];
   MG.TIMES = { once: 1, sometimes: 3, often: 12 };
   MG.checkin = function (scores, profile, m) {
     scores = scores || {}; profile = profile || {}; m = m || {};
@@ -508,6 +508,7 @@
     months.forEach(function (k) { leads += (num(k, 'calls') || 0) + (num(k, 'enquiries') || 0); cust += num(k, 'customers') || 0; });
     var margin = Number(m.margin) > 0 && Number(m.margin) <= 100 ? Number(m.margin) / 100 : 0, times = Number(m.times) > 0 ? Number(m.times) : MG.TIMES[profile.repeat] || 1, price = Number(profile.price) || 0;
     var worth = price && margin ? price * margin * times : 0, share = leads ? Math.min(1, cust / leads) : 0, most = worth && share ? worth * share : 0;
+    var plan = {}; MG.build(profile).prompts.forEach(function (p) { plan[p.id] = p.title; });
     var rows = MG.CHANNEL_ROWS.map(function (c) {
       var sp = 0, ld = 0, n = 0, known = false;
       months.forEach(function (k) { var s = num(k, c[0] + '_spend'), l = num(k, c[0] + '_leads'); if (s) { sp += s; n += 1; } if (l !== null) { ld += l; if (s) known = true; } });
@@ -520,7 +521,8 @@
       else if (each > most) { v = 'stop'; why = money(each) + ' per enquiry. With your numbers an enquiry is worth up to ' + money(most) + ', so this costs more than it brings.'; }
       else if (each <= most / 2) { v = 'keep'; why = money(each) + ' per enquiry, and an enquiry is worth up to ' + money(most) + '. Keep it. This is the one to give more to, slowly.'; }
       else { v = 'watch'; why = money(each) + ' per enquiry against ' + money(most) + ' at most. It pays, with little to spare. Look again next month.'; }
-      return { id: c[0], label: c[1], prompt: c[2], spend: money(sp), raw: sp, leads: ld, verdict: v, why: why };
+      var nx = v === 'ask' ? 'tracking' : v === 'stop' || v === 'watch' ? c[2] : '';   // the prompt that answers the verdict, if this plan has it
+      return { id: c[0], label: c[1], next: plan[nx] ? { id: nx, title: plan[nx] } : null, spend: money(sp), raw: sp, leads: ld, verdict: v, why: why };
     }).filter(Boolean);
     var stop = rows.filter(function (r) { return r.verdict === 'stop'; }).sort(function (a, b) { return b.raw - a.raw; }), keep = rows.filter(function (r) { return r.verdict === 'keep'; });
     var head, text;

@@ -71,6 +71,9 @@ ok(verdict({ '2026-09': month(100, 0) }) === 'wait', 'one month is judged');
 ok(verdict({ '2026-09': month(100, 0), '2026-10': month(100, 0) }) === 'stop', 'two months with no enquiry is not a stop');
 ok(verdict({ '2026-09': month(10, 5), '2026-10': month(10, 5) }) === 'keep', 'a cheap enquiry is not a keep');
 ok(verdict({ '2026-09': month(100, 1), '2026-10': month(100, 1) }) === 'stop', 'an enquiry dearer than it is worth is not a stop');
+const paid = Object.assign({}, E, { budget: '1000' }), rowOf = (s) => M.checkin(s, paid, { margin: 50 }).rows[0];
+ok((rowOf({ '2026-09': month(100, 0), '2026-10': month(100, 0) }).next || {}).id === 'searchterms', 'a stop on Google Ads has no next step');
+ok(rowOf({ '2026-09': month(100, 0) }).next === null, 'too early, and still a next step');
 ok(M.checkin({}, E, {}).rows.length === 0, 'no months, but there are rows');
 
 // 6. small things
