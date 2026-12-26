@@ -23,7 +23,7 @@
               <anvil-component type="Button" name="clear_button" prop:text="Clear" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
               <anvil-component type="Label" name="count_label" prop:role='["fine-print"]'></anvil-component>
             </div>
-            <p class="mgp-small">The text stays on this device. It's only stored if you press Keep.</p>
+            <p class="mgp-small"><span anvil:dom-node="stays">The text stays on this device and isn't stored.</span></p>
           </div>
           <div aria-live="polite">
             <p class="mgp-wait" anvil:name="wait_part">The result shows up here while you type or paste.</p>

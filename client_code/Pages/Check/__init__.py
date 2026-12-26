@@ -24,6 +24,8 @@ class Check(CheckTemplate):
         self.kind_dd.selected_value = mg.tool("kindOf", pid=self.pid) if self.pid else "post"
         self.text_box.height = "300"
         self.keep_button.visible = False
+        if self.prompt is not None and b.kind != "example":
+            self.dom_nodes["stays"].textContent = "The text stays on this device. It's only stored if you press Keep this version."
         self.draw()
 
     @handle("kind_dd", "change")

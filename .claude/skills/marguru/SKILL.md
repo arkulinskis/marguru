@@ -25,6 +25,22 @@ calls what, so changes don't need a re-read of the code. Regenerate it after eve
 
 **What the user wants:** design direction "marketing field notebook" (bold editorial, like a printed agency playbook): warm paper #f6f1e7, surface #fffdf8, ink #1b1a17, vermilion brand #c93a20, forest-green accent #2f6b4f, sun-yellow #ffd84d for sticky notes; dark bg #15130f. Instrument Serif headings (weight 400, italic <em> accents) + Instrument Sans body; 6px radius, 1.5px ink outlines with hard offset shadows (--shadow 3px 3px 0 --c-rule), highlighter swipes (<mark>/.mk), binder tabs, rubber stamps, dotted paper background. The user knows little about marketing and asked that every claim be double-checked: **never add a fact, number or rule to prompts, tips or the guide without checking a primary source**, and say so when something couldn't be verified. Claude assumes details and builds; Claude deploys. Mobile-first: every page must fit 390px.
 
+**Live look (since Dec 2026):** neubrutalism: cobalt #0057FF, lime #C7FF4A, Archivo Black + Space Grotesk, 3px black outlines, hard offset
+shadows. The "field notebook" colours above are history; app.css's tokens decide.
+
+## Toolbox (New Dawn, 2026-12-26)
+
+- `theme/assets/mg-steps.js` (MG.ONE, MG.PAIR) and `mg-plus.js` (audit, one thing, rules, shots, listing, draft check, check-in, gap, packs) are
+  pure functions. Python calls them with `mg.tool("name", key=value)`; the list is `FN` at the end of mg-plus.js.
+- A new prompt in mg.js needs a MG.ONE entry (three steps + done) and a MG.PAIR line written in French first. `node tools/testing/test_plus.js`
+  says what is missing; tools/check.py runs it.
+- Rules and limits: open the official page, change text, source and `MG.CHECKED` together, and add the page to `guide_data.py` SOURCES.
+- `client_code/book.py` opens a plan for any tool page (saved, guest, example) and saves its worksheets (table `worksheets`, one row per plan
+  and kind; guests: localStorage `marguru.sheets.local`).
+- Prompts of existing plans must come out word for word: anything new goes behind a profile key (`lang`, `place`, `rev`).
+- 3D: `mg-nd.js`, `MGBench.show(el, state, onPick)`; it only draws what the page already says in words.
+- Payments: `lifetime_config.py` ($19, ready playbooks only). `Packs.get_pack` leaves locked texts out on the server.
+
 ## Workflow for any change
 
 1. `git pull --ff-only` (Anvil commits "Edited ..." when the user changes something in the IDE; read those commits).

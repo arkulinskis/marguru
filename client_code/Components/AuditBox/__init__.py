@@ -28,6 +28,8 @@ class AuditBox(AuditBoxTemplate):
         self._bench()
 
     def _pick(self, value, **event_args):
+        if self.i >= len(self.qs):
+            return  # a second tap on the last answer, after the result is up
         self.answers[self.qs[self.i]["id"]] = value
         if value == "online" and self.qs[self.i]["id"] == "reach":
             self.answers["profile"] = "skip"  # an online shop has no local profile: don't ask

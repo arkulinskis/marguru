@@ -51,7 +51,7 @@ class Pack(PackTemplate):
         self.b.save("pack", {"done": self.done})
 
     def unlock(self):
-        if lifetime.gate("Ready playbooks", was_free=True):
+        if lifetime.gate("The rest of this playbook", was_free=True):
             self.draw()
 
     def unlock_click(self, event):

@@ -43,7 +43,7 @@
     var open = function (id) { return by[id] && !done[id] && skip[id] !== monIso; };
     var doneNow = b.prompts.filter(function (p) { var t = Date.parse(done[p.id] || ''); return done[p.id] && !isNaN(t) && t >= mon.getTime(); });
     var id = '', why = '';
-    if (first && open(first)) { id = first; why = 'Your audit put this one first.'; }
+    if (first && open(first)) { id = first; why = 'You put this one first.'; }
     if (!id) here.some(function (t) { if (!t.done && open(t.id)) { id = t.id; return true; } return false; });
     if (id && !why) why = 'It comes first among this week\'s tasks: an agency would do it before the others.';
     if (!id) b.first.some(function (p) { if (open(p.id)) { id = p.id; return true; } return false; });
@@ -433,7 +433,7 @@
     // rules
     var sentences = text.split(/(?<=[.!?\n])/), pos = 0, bribe = [];
     sentences.forEach(function (s) {
-      if (has(/\breviews?\b|\bavis\b/i, s) && has(/discount|% off|\bfree\b|\bgift|\bwin\b|\bdraw\b|\breward|\bcoupon|rabais|gratuit|cadeau|tirage|gagne/i, s)) bribe.push([pos, pos + s.replace(/\s+$/, '').length]);
+      if (has(/\breviews?\b|\bavis\b/i, s) && has(/discount|% off|\bfree\b|\bgift|\bwin\b|\bdraw\b|\breward|\bcoupon|rabais|gratuit|cadeau|tirage|gagne/i, s)) bribe.push([pos + s.length - s.replace(/^\s+/, '').length, pos + s.replace(/\s+$/, '').length]);
       pos += s.length;
     });
     if (bribe.length) add('bribe', 'fix', 'A reward next to a review', 'Google doesn\'t allow rewards for reviews, and Yelp doesn\'t want you to ask at all.', 'Ask for the review in one message and make the offer in another.', bribe);
@@ -470,7 +470,7 @@
     var caps = each(text, /\b[A-ZÀ-Þ]{4,}(\s+[A-ZÀ-Þ]{2,})*\b/g).filter(function (h) { return !/^(HTTP|HTML|TPS|TVQ|FAQ|UTM)/.test(text.slice(h[0], h[1])); });
     if (caps.length) add('caps', 'look', 'Words in capitals', 'It reads like shouting, and Google Ads refuses it.', 'Write them normally.', caps);
     if (kind !== 'heads' && (text.match(/!/g) || []).length > 1) add('excl', 'look', (text.match(/!/g) || []).length + ' exclamation marks', 'One is friendly. More sounds like an ad.', 'Keep one at most.', each(text, /!/g));
-    if (place === 'qc' && kind !== 'reply' && isEnglish(text) >= 4 && isFrench(text) < 3) add('french', 'fix', 'This is only in English', 'For customers in Québec it has to exist in French too, just as easy to find.', 'Turn on French and English pairs in your playbook and copy the prompt again.');
+    if (place === 'qc' && kind !== 'reply' && isEnglish(text) >= 4 && isFrench(text) < 3) add('french', 'fix', 'This is only in English', 'For customers in Québec it has to exist in French too, just as easy to find.', profile.lang === 'pair' ? 'Your playbook already asks for both. Put the French version online with this one.' : 'Turn on French and English pairs in your playbook and copy the prompt again.');
     else if (place === 'qc' && isFrench(text) >= 3) ok.push('There is French in it.');
     F.sort(function (a, b) { return (a.level === 'fix' ? 0 : 1) - (b.level === 'fix' ? 0 : 1); });
     return { empty: false, findings: F, ok: ok, chars: n, words: words(t), fix: F.filter(function (f) { return f.level === 'fix'; }).length, look: F.filter(function (f) { return f.level !== 'fix'; }).length };

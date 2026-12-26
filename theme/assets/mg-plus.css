@@ -45,12 +45,14 @@
 .mgp-pickplan { max-width: 320px; margin-bottom: 10px; }
 
 /* the audit */
-.mgp-hero .mgp-hero-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 6px; }
+.mgp-hero .mgp-hero-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 26px; }
 .ui .lpc-root .mgp-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.16; }
 .lpc-root .mgp-hero { padding: 22px 0 30px; }
 .ui .mgp-hero-foot { margin-top: 14px; }
-.mgp-audit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 40px; align-items: center; }
+.mgp-audit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 40px; align-items: start; }
+.mgp-audit-side .mgp-bench { margin-top: -24px; } .ui .mgp-audit-side .mgp-cap { margin-top: -22px !important; position: relative; }
 .ui .mgp-audit h2, .ui .lpc-root .mgp-audit h2 { font: 400 clamp(1.5rem, 2.7vw, 2.1rem)/1.12 var(--font-display); margin: 0 0 16px; text-wrap: balance; }
+.ui .mgp-count { margin-top: 0; }
 .mgp-audit h2:focus, .mgp-one-title:focus { outline: none; }
 .mgp-count { font-weight: 700; margin: 0 0 6px !important; color: color-mix(in srgb, var(--c-brand) 85%, var(--c-ink)); }
 .anvil-role-mgp-aos > div { display: grid; gap: 10px; }
@@ -194,7 +196,8 @@
 @media print {
   .ui-header, .ui-footer, .ui-tabbar, .mgp-noprint, .mgp-note, .mgp-for { display: none !important; }
   html, body, .ui, .ui-shell, .ui-main { background: #fff !important; }
-  .ui { --c-ink: #000; --c-muted: #333; --c-bg: #fff; --c-surface: #fff; --c-rule: #000; color: #000; }
+  .ui, .ui input { color-scheme: light; }
+  .ui { --c-brand: #0045CC; --c-ink: #000; --c-muted: #333; --c-bg: #fff; --c-surface: #fff; --c-rule: #000; color: #000; }
   .mgp-frame, .mgp-shot.on .mgp-frame { background: #fff; color: #000; }
   .mgp-shot { break-inside: avoid; }
 }
@@ -203,3 +206,4 @@
 .ui .anvil-role-bd-check input[type=checkbox] { position: static; margin: 0; flex: none; width: 18px; height: 18px; accent-color: var(--c-brand); }
 .ui .anvil-role-dk-week .anvil-role-dk-week-t { padding-left: 14px !important; }
 .mgp-checkin + *, #sc-hist-h { margin-top: 40px; }
+.ui .mgp-note a, .ui .mgp-note .mgp-link { color: var(--c-ink); }

@@ -96,6 +96,19 @@
     if (!$('.pc-chip')) bad.push('#plan/example: no follow-up chips');
     await open('#numbers/example', /Did it work/);
     if ($$('.sc-row').length < 3) bad.push('#numbers/example: expected 3 example months');
+    // 2026-12-26: the audit and the toolbox, filled in with the example
+    await open('#audit', /Question 1 of 6/);
+    for (let i = 0; i < 6; i++) { const o = $$('.mgp-ao').filter((b) => b.offsetParent); if (o.length) o[o.length - 1].click(); await sleep(500); }
+    if (!/Why this answer/.test($('.ui-main').innerText)) bad.push('#audit: six answers gave no result');
+    await open('#tools/example', /Ready playbooks/);
+    await open('#check/example', /can't tell whether/);
+    button(/bad example/).click(); await sleep(500);
+    if (!/to fix/.test($('.ui-main').innerText)) bad.push('#check: the bad example gave no findings');
+    await open('#shots/example', /0 of 10 taken/);
+    await open('#rules/example', /not legal advice/);
+    await open('#listing/example', /14 fields/);
+    await open('#neighbours/example', /collects nothing/);
+    for (const k of ['restaurant', 'beauty', 'trades']) await open('#pack/' + k + '/example', /You get/);
     await open('#auth', /Sign in/);
     await open('#auth/signup', /Create account/);
     // a guest builds a playbook (kept in this browser)
@@ -119,12 +132,13 @@
     const card = $('.dk-plan');
     if (!card) throw new Error('the guest plan was not moved into the account');
     const planHash = card.getAttribute('href');
-    await open(planHash, /Start here|Every prompt done/);
+    await open(planHash, /This week's one thing|That's it for this week|Every prompt done/);
     const t2 = $$('.pc-done input')[0]; if (t2) t2.click();
     await sleep(800);
     const tab = $$('.pl-tab')[1]; if (tab) { tab.click(); await sleep(600); }
     await open('#build/' + planHash.split('/')[1], /Save changes|your business/);
     await open('#numbers/' + planHash.split('/')[1], /Did it work/);
+    for (const p of ['tools', 'check', 'shots', 'rules', 'listing', 'neighbours', 'pack/restaurant']) await open('#' + p + '/' + planHash.split('/')[1], /Crumb/);
     await open('#home', /Crumb/);
     await open('#wins', /Share a win/);
     await open('#guide', /actually do/);

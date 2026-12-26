@@ -12,12 +12,29 @@ an Ad math calculator; and a Wins board where owners share what worked. Built on
 ## What it does
 
 **For everyone (no account needed):**
-- **Landing page** (`#landing`): the promise, the 8 jobs agencies do, how it works, features, "what Marguru won't help you do", FAQ.
+- **Landing page** (`#landing`): the promise, the six-question audit beside a 3D workbench, the 8 jobs agencies do, how it works, the tools as
+  links, "what Marguru won't help you do", FAQ.
+- **Free five-minute audit** (`#audit`, also the first screen): six questions, one finding, the rule behind it and what's already fine.
+  **Make this my first thing** starts a playbook with that task first. No email; answers stay in the browser.
+- **This week's one thing** (playbook and Desk): one 30-minute version of one prompt, with three steps and a stopping point. Done, Not this
+  week, or Do one more. The 3D workbench shows the eight stages filling up; every object is also a plain button.
+- **Toolbox** (`#tools`), each page for a saved plan, a guest's plan or the example:
+  - **Check a draft** (`#check`): patterns in pasted text: your never-words, empty claims, AI filler, hype, brackets, a missing price, a reward
+    next to a review, limits for ads and descriptions, English only in Québec. Rules in the browser: it finds patterns, not truth, and the
+    text stays on the device unless the owner presses Keep.
+  - **Photo shot list** (`#shots`): ten phone photos per kind of business, with a sketch, how to hold the phone, ticks and a print view.
+  - **Rules reminder** (`#rules`): reviews, contests, partners, emails and texts, French, privacy. Only what applies to the place and the
+    business, each with its official source. General information, not legal advice.
+  - **Google profile walkthrough** (`#listing`): 14 fields with their limit, text to paste and a check of what's there now. Not connected to Google.
+  - **Neighbour comparison** (`#neighbours`): six public facts about you and three neighbours, filled in by the owner, and the one gap to use.
+  - **Ready playbooks** (`#pack/restaurant`, `/beauty`, `/trades`): 12 + 6 + 6 more prompts. 4, 1 and 1 are free samples.
+- **French and English pairs**: a switch on the playbook. Prompts then ask for French first, with instructions written in French for Québec,
+  then English. The site itself is in English.
 - **Build a playbook** (`#build`): a 4-part form (basics, customers, goal, budget and time for marketing each week, what you have and your
   brand voice) with a live count of how many prompts your answers unlock, and **Fill with an example**. Part 4's optional **Sound like you**
   box takes words you like, words you never use and a sample of your writing; they're added to the brief only when filled, so older plans'
   prompts don't change. Guests' plans are kept in the browser (`#plan/local`).
-- **The playbook** (`#plan/<id>`, `#plan/local`, `#plan/example`): progress bar, "Start here" (the next 3 prompts by priority),
+- **The playbook** (`#plan/<id>`, `#plan/local`, `#plan/example`): progress bar, this week's one thing,
   binder tabs for the 8 stages, each with "What an agency does here" and the agency role. Each prompt card has "Why agencies do this",
   the full prompt (the shared business brief folds into a chip until you expand it), "You get" / "Then", **Copy prompt**, **ChatGPT** / **Claude**
   (opens the chat with the prompt and also copies it), star, notes and **Done** (rubber-stamp animation; confetti when a stage is complete).
@@ -38,7 +55,8 @@ an Ad math calculator; and a Wins board where owners share what worked. Built on
 - **Did it work?** (`#numbers/<plan>`, `#numbers/local`, `#numbers/example`; from the plan header, the Measure stage and the Desk): pick a
   month and fill in calls & bookings, enquiries, new customers, sales, new Google reviews (local businesses) and ad spend (with a budget),
   plus what you did. The last 6 saved months show arrows against the month before, and cost per lead / per customer (plain division, no
-  benchmarks). **Copy for your monthly report** copies the `report` prompt with this month's and last month's numbers. Guests' numbers stay
+  benchmarks). **Copy for your monthly report** copies the `report` prompt with this month's and last month's numbers. **What to stop:** with the money and
+  enquiries per channel filled in, the page says Keep, Look again or Stop by a stated sum (never after one month). Guests' numbers stay
   in the browser and move into the account with the plan; the example has 3 labelled months.
 - **Wins board** (`#wins`): read and filter by channel. Demo wins are labelled "Example".
 - Sign-up with email and password or Google, feedback through Prepsto ("Submit feedback" in the footer and menu opens its panel), and the Privacy & Terms page.
@@ -48,6 +66,10 @@ an Ad math calculator; and a Wins board where owners share what worked. Built on
   their source), the latest wins and quick links. A plan made before signing up moves into the account automatically.
 - Plans are saved with progress (done, stars, notes) on the server; edit or delete them. Up to 20 plans each.
 - Post a win, clap ("This helped") for others, delete your own.
+
+**Lifetime access, $19 once** (`server_code/lifetime_config.py`): opens every prompt in the ready playbooks. The playbook, the audit and all
+tools stay free, and accounts made before the sale starts keep everything. Off until the App Secret `stripe_secret_key` is set; admins see
+**Lifetime sales** in `#admin`. The server never sends a locked prompt's text.
 
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes an admin on first sign-in):
 - **Overview:** people, admins, new feedback, plans saved, wins shared / hidden, prompts copied.
@@ -64,6 +86,10 @@ contribution policy (fake engagement), Google Search Central ("Do you need an SE
 the FTC's 2024 fake-review rule, the Ahrefs SEO pricing survey, LocaliQ/WordStream 2025 benchmarks and Meta's learning phase. Practitioner
 posts on Medium are listed for tactics only. Reddit couldn't be read by the research tools, so no Reddit stories are quoted. The full list
 with links is in `client_code/guide_data.py` (`SOURCES`).
+
+The toolbox's rules, limits and field names were read on the official pages on 26 December 2026 (Google, Yelp, the FTC, the Competition Bureau,
+the Government of Canada, the OQLF, Québec's statutes, the CAI). Each rule carries its link (`MG.RULES`, `MG.LISTING` in `theme/assets/mg-plus.js`)
+and `MG.CHECKED` holds the date: change both together.
 
 ## Setting it up in Anvil (once)
 
@@ -106,7 +132,10 @@ python tools/assets.py                           # after changing a file in them
 ```
 client_code/    startup.py, router.py (addresses), state.py, auth.py, mg.py (Python side of the playbook engine), guide_data.py,
                 Layouts/Shell, Pages/ (Landing, Build, Plan, Home, Guide, Math, Wins, Auth, Profile, Admin), Items/, Dialogs/PostWin
-theme/assets/   mg.js (the playbook engine, window.MG: profile choices, the 8 stages, every prompt, tips; unchanged from the
+                book.py (one plan plus its worksheets, wherever they're kept), Components/ (AuditBox, OneThing)
+server_code/    Plans, Scores, Worksheets (table worksheets), Packs (the ready playbooks), Lifetime + lifetime_config, Wins, Admin
+theme/assets/   mg-steps.js (30-minute versions, French pairs), mg-plus.js (all toolbox logic, pure functions), mg-nd.js (the 3D workbench)
+                mg.js (the playbook engine, window.MG: profile choices, the 8 stages, every prompt, tips; unchanged from the
                 JS version), app.css (tokens + pages + role layer), app-kit.js, icons.css, theme.css, legal-kit.js, icons
 server_code/    common.py, Accounts.py, Feedback.py, Admin.py, DemoData.py, legal_server.py, Plans.py, Wins.py, Stats.py, seo_routes.py
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/smoke.js, live/drive.mjs, testing/
