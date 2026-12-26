@@ -529,7 +529,7 @@
     else { head = 'Nothing to stop this month'; text = rows[0].label + ': ' + rows[0].why; }
     return { head: head, text: text, tone: stop.length ? 'stop' : keep.length ? 'keep' : 'wait', rows: rows, months: months, times: times,
       sums: worth ? 'A new customer is worth about ' + money(worth) + ' in the first year: ' + money(price) + ' average sale × ' + Math.round(margin * 100) + '% margin × ' + times + (times === 1 ? ' purchase' : ' purchases') + '.' +
-        (share ? ' About ' + Math.round(share * 100) + ' in 100 calls and enquiries become customers, so one is worth up to ' + money(most) + '.' : ' Add your new customers to see what one enquiry is worth.') : price ? 'Fill in your margin to see what a customer is worth.' : 'Your playbook has no average sale yet. Add it under Edit details.' };
+        (share === 1 ? ' You had as many new customers as calls and enquiries, or more, so one counts as a full customer: up to ' + money(most) + '.' : share ? ' About ' + Math.round(share * 100) + ' in 100 calls and enquiries become customers, so one is worth up to ' + money(most) + '.' : ' Add your new customers to see what one enquiry is worth.') : price ? 'Fill in your margin to see what a customer is worth.' : 'Your playbook has no average sale yet. Add it under Edit details.' };
   };
 
   /* ---------------------------------------------------------------- brief strength, on #build */

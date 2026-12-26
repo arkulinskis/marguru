@@ -36,7 +36,7 @@ class Pack(PackTemplate):
         if self.b.profile.get("type") != pack["for"]:
             n["fit"].textContent = "Filled in with %s, which isn't this kind of business. The prompts still work; check what fits." % self.b.name
         else:
-            n["fit"].textContent = "Filled in with %s%s." % (self.b.name, ", our example" if ex else "")
+            n["fit"].textContent = ("Filled in with %s%s" % (self.b.name, ", our example" if ex else "")).rstrip(".") + "."
         if self.b.profile.get("lang") == "pair":
             n["fit"].textContent += " Each prompt asks for French first, then English."
         self.packs_panel.items = [{"href": router.href("pack", p["id"], self.b.key), "icon": p["icon"], "name": p["name"], "line": "", "state": "open" if p["id"] == self.kind else ""} for p in self.packs]

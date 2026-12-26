@@ -45,10 +45,10 @@
 .mgp-pickplan { max-width: 320px; margin-bottom: 10px; }
 
 /* the audit */
-.mgp-hero .mgp-hero-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 18px; }
+.mgp-hero .mgp-hero-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 6px; }
 .ui .lpc-root .mgp-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.16; }
-.lpc-root .mgp-hero { padding: 34px 0 30px; }
-.ui .mgp-hero-foot { margin-top: 22px; }
+.lpc-root .mgp-hero { padding: 22px 0 30px; }
+.ui .mgp-hero-foot { margin-top: 14px; }
 .mgp-audit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 40px; align-items: center; }
 .ui .mgp-audit h2, .ui .lpc-root .mgp-audit h2 { font: 400 clamp(1.5rem, 2.7vw, 2.1rem)/1.12 var(--font-display); margin: 0 0 16px; text-wrap: balance; }
 .mgp-audit h2:focus, .mgp-one-title:focus { outline: none; }
@@ -198,3 +198,8 @@
   .mgp-frame, .mgp-shot.on .mgp-frame { background: #fff; color: #000; }
   .mgp-shot { break-inside: avoid; }
 }
+/* marks beside their text, not on top of it */
+.ui .anvil-role-bd-check label { padding-left: 0; gap: 10px; align-items: center; }
+.ui .anvil-role-bd-check input[type=checkbox] { position: static; margin: 0; flex: none; width: 18px; height: 18px; accent-color: var(--c-brand); }
+.ui .anvil-role-dk-week .anvil-role-dk-week-t { padding-left: 14px !important; }
+.mgp-checkin + *, #sc-hist-h { margin-top: 40px; }
