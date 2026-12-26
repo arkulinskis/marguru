@@ -19,7 +19,7 @@ class CheckinRow(CheckinRowTemplate):
         n["why"].textContent = i["why"]
         offer = i.get("next") if not i.get("example") else None
         n["next"].style.display = "" if offer else "none"
-        n["next_t"].textContent = "(%s)" % offer["title"] if offer else ""
+        n["next_t"].textContent = offer["title"] if offer else ""
 
     def next_click(self, event):
         """The prompt that answers this verdict becomes the week's one task."""

@@ -208,3 +208,4 @@
 .mgp-checkin + *, #sc-hist-h { margin-top: 40px; }
 .ui .mgp-note a, .ui .mgp-note .mgp-link { color: var(--c-ink); }
 .mgp-checkin.first { padding: 8px 0 0; }
+.mgp-ci .mgp-link { text-align: left; min-height: 0; padding: 4px 0; display: inline; }
