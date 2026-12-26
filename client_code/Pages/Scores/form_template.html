@@ -29,7 +29,7 @@
         </div>
         <anvil-component type="Label" name="error_label" prop:role='["msg-error", "sc-error"]'></anvil-component>
 
-        <div class="sc">
+        <div class="sc" anvil:dom-node="form_row">
           <section class="ui-card sc-form" aria-labelledby="sc-form-h">
             <h2 id="sc-form-h">Fill in a month</h2>
             <label class="ui-field"><span>Month</span><anvil-component type="DropDown" name="month_dd"></anvil-component></label>
@@ -60,7 +60,7 @@
           </aside>
         </div>
 
-        <section class="mgp-checkin" aria-labelledby="mgp-ci-h">
+        <section class="mgp-checkin" anvil:dom-node="ci" aria-labelledby="mgp-ci-h">
           <div><h2 id="mgp-ci-h" anvil:dom-node="ci_head"></h2><p anvil:dom-node="ci_text"></p><p class="mgp-small" anvil:dom-node="ci_sums"></p>
             <div class="mgp-ci-in">
               <label class="ui-field"><span>What's left of a sale after costs, in %</span><anvil-component type="TextBox" name="margin_box" prop:type="number" prop:placeholder="for example 60"></anvil-component></label>

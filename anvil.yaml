@@ -525,7 +525,7 @@ native_deps:
     <script src="_/theme/mg-steps.js?v=2efd7012e6"></script>
     <script src="_/theme/mg-plus.js?v=90428a3c94"></script>
     <script defer src="_/theme/mg-nd.js?v=341b364e9f"></script>
-    <link rel="stylesheet" href="_/theme/mg-plus.css?v=29ab4cf07a">
+    <link rel="stylesheet" href="_/theme/mg-plus.css?v=23525ec316">
 package_name: Marguru
 runtime_options:
   client_version: '3'

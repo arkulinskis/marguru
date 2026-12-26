@@ -146,6 +146,14 @@ class Scores(ScoresTemplate):
         self._months()
         self._load_month()
         self._history()
+        self._answer_first()
+
+    def _answer_first(self):
+        """With money filled in there is an answer: it goes above the form. Only when the page opens, so nothing jumps while typing."""
+        n = state.loose(self.dom_nodes)
+        if self.ci_panel.items:
+            n["ci"].classList.add("first")
+            n["form_row"].parentNode.insertBefore(n["ci"], n["form_row"])
 
     def _money(self, **event_args):
         data = {k: v for k, v in (("margin", self.margin_box.text), ("times", self.times_box.text)) if v}
