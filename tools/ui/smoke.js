@@ -66,8 +66,7 @@
   }
   async function signOut() {
     $('.anvil-role-avatar button').click();
-    await sleep(300);
-    button(/Sign out/, '.ui-menu').click();
+    (await until(() => button(/Sign out/, '.ui-menu'), 'the account menu')).click();
     await until(() => {  // the account button goes once sign-out has finished
       const a = $('.anvil-role-avatar button');
       return location.hash === '#landing' && window.UI_READY && (!a || a.offsetParent === null);

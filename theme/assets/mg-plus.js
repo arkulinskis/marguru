@@ -86,10 +86,11 @@
       why: 'If a stranger can\'t find a price and the next step, some leave and you never hear about it. This is a change of a few words, not a new website.', rule: 'You said a price or a way to buy is hard to find.' },
     { id: 'nopage', prompt: 'homepage', stage: 'site', when: function (a) { return a.page === 'nosite'; }, title: 'You have no page of your own',
       why: 'Your profile can carry you for a while, but it can\'t explain what you do or show your prices the way you want. One page will do.', rule: 'You said you have no page.' },
-    { id: 'reviews', prompt: 'reviews', stage: 'maps', when: function (a) { return a.reviews === 'old' || a.reviews === 'none' || a.reviews === 'unsure'; }, title: 'Nobody is asking your customers for reviews',
-      why: 'Google counts reviews as part of how well known a business is, and people read the newest ones first. The fix is a habit: ask every customer, not only the happy ones.', rule: 'Your newest review is over a month old, missing, or you don\'t know.' },
+    { id: 'reviews', prompt: 'reviews', stage: 'maps', when: function (a) { return a.reviews === 'old' || a.reviews === 'none' || a.reviews === 'unsure'; }, title: 'Your reviews need a weekly habit',
+      why: 'Google counts reviews as part of how well known a business is, and an old one says little about today. The fix is a habit: ask every customer, not only the happy ones.',
+      online: 'A buyer who can\'t visit you has only your page and what others say, and an old review says little about today. The fix is a habit: ask every customer, not only the happy ones.', rule: 'Your newest review is over a month old, missing, or you don\'t know.' },
     { id: 'past', prompt: 'winback', stage: 'content', when: function (a) { return a.past === 'never' || a.past === 'longer'; }, title: 'Past customers have stopped hearing from you',
-      why: 'They already know you and need no convincing. One short message to the people who agreed to hear from you is this week\'s cheapest job.', rule: 'Past customers last heard from you more than a month ago, or never.' }
+      why: 'They already know you. One short message to the people who agreed to hear from you is this week\'s cheapest job.', rule: 'Past customers last heard from you more than a month ago, or never.' }
   ];
   MG.audit = function (a) {
     a = a || {};
@@ -105,7 +106,7 @@
     var out = { answered: answered, full: full, ok: ok, others: Math.max(0, hits.length - 1) };
     if (f) {
       var pid = f.prompt === 'homepage' && a.page === 'nosite' ? 'onepage' : f.prompt, p = MG.prompt(pid), one = MG.ONE[pid];
-      out.find = { id: f.id, title: f.title, why: f.why, rule: f.rule, prompt: pid, promptTitle: p.title, stage: f.stage, steps: one.do, finish: one.done };
+      out.find = { id: f.id, title: f.title, why: (a.reach === 'online' && f.online) || f.why, rule: f.rule, prompt: pid, promptTitle: p.title, stage: f.stage, steps: one.do, finish: one.done };
     } else if (full) {
       out.fine = { title: 'You\'re fine here', why: 'None of the six answers shows a problem worth fixing first. Don\'t let anyone sell you an urgent rescue. Keep doing what you do, and look at your numbers once a month.', rule: 'No rule matched your six answers.', stage: 'measure', prompt: 'report' };
     }
@@ -454,7 +455,7 @@
     else if (words(t) > 12) ok.push('No typical AI phrases from our list.');
     // missing things
     if (['offer', 'web', 'email', 'post'].indexOf(kind) >= 0 && words(t) >= 8) {
-      if (!PRICE.test(text)) add('price', kind === 'offer' ? 'fix' : 'look', 'No price anywhere', kind === 'offer' ? 'An offer without a price makes people ask, and most won\'t.' : 'People look for a price. "From $18" is enough.', kind === 'web' ? 'Add one real price near the top.' : 'Add the price, or say why there isn\'t one.');
+      if (!PRICE.test(text)) add('price', kind === 'offer' ? 'fix' : 'look', 'No price anywhere', kind === 'offer' ? 'An offer without a price makes people ask, and some won\'t.' : 'People look for a price. "From $18" is enough.', kind === 'web' ? 'Add one real price near the top.' : 'Add the price, or say why there isn\'t one.');
       else ok.push('There\'s a price in it.');
       if (kind === 'offer' && !has(/\b(until|till|ends|before|by|from|only on|jusqu|avant|du \d|le \d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|january|february|march|april|may|june|july|august|september|october|november|december|janvier|f[eé]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[eé]cembre)\b/i, text)) add('when', 'fix', 'No date', 'People can\'t tell when the offer starts or ends.', 'Give the days or the last date, and keep to it.');
       if (kind !== 'post' && !has(/\b(call|book|order|reserve|visit|come|reply|buy|shop|click|message|write|appelez|r[eé]servez|commandez|passez|venez|[eé]crivez|r[eé]pondez|achetez|cliquez)/i, text)) add('next', 'look', 'No next step', 'It doesn\'t say what the reader should do.', 'End with one action: call, book, order or come by.');
