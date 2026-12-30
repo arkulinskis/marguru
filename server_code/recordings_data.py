@@ -15,7 +15,7 @@ def also(user):
 
 TRACKS = [
     ("stage-strategy", "stage-strategy-c49158da", 0, "Strategy", "en", 158, 1, "guide"),
-    ("stage-maps", "stage-maps-fdb178f0", 0, "Google Maps", "en", 172, 0, "guide"),
+    ("stage-maps", "stage-maps-c3124eef", 0, "Google Maps", "en", 176, 0, "guide"),
     ("stage-site", "stage-site-2ab029e9", 0, "Website", "en", 153, 0, "guide"),
     ("stage-seo", "stage-seo-0422beac", 0, "SEO", "en", 165, 0, "guide"),
     ("stage-gads", "stage-gads-2b9e5abb", 0, "Google Ads", "en", 198, 0, "guide"),
