@@ -15,6 +15,7 @@ FREE = [
     "The free prompts in each ready playbook",
 ]
 PAID = [
+    "10 recordings: the course read aloud, 28 minutes",
     "Restaurant playbook: all 12 prompts",
     "Salon and trades playbooks: all 6 prompts each",
     "Each one filled in with your business, in English or as French and English pairs",
