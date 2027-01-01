@@ -293,7 +293,7 @@ for pk in M["Packs"].PACKS:
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "list_wins", "track_copy", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "list_packs", "get_pack", "recordings_page", "recordings_all", "recording_link"}
+PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "list_wins", "track_copy", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "list_packs", "get_pack", "recordings_page", "recordings_all", "recording_link", "principle_for", "principles_all"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
