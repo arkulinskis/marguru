@@ -32,7 +32,7 @@ class Shell(ShellTemplate):
         self.guest_actions.visible = not me and page != "auth"
         self.try_link.visible = page != "build"
         self.menu.visible = False
-        state.set_attr(self.brand, "href", "#home" if me else "#landing")
+        state.set_attr(self.brand, "href", "#landing")  # signed in too: the icon always opens the landing page
         self.nav_panel.items = router.nav_links(page)
         self.tab_panel.items = router.tab_links(page)
         self.tab_profile.visible = bool(me)
